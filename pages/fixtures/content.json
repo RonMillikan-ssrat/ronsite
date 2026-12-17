@@ -198,8 +198,8 @@
     "order": 20,
     "heading": "segyscope",
     "body": "A SEG-Y toolkit written in Rust: a reader/inspector CLI with Python bindings.",
-    "link_url": "",
-    "link_text": ""
+    "link_url": "https://github.com/RonMillikan-ssrat/segyscope",
+    "link_text": "Repository"
   }
 },
 {
@@ -224,8 +224,8 @@
     "order": 20,
     "heading": "weather-agent-evals",
     "body": "Agent and evaluation work on weather data — building and measuring AI agents against reproducible tests.",
-    "link_url": "",
-    "link_text": ""
+    "link_url": "https://github.com/RonMillikan-ssrat/weather-agent-evals",
+    "link_text": "Repository"
   }
 },
 {
@@ -237,8 +237,8 @@
     "order": 30,
     "heading": "Utah FORGE geothermal",
     "body": "Comparing drilling data from well 16B against the 2022 microseismic cloud at the Utah FORGE enhanced geothermal site.",
-    "link_url": "",
-    "link_text": ""
+    "link_url": "https://github.com/RonMillikan-ssrat/forge-drill-through-Rapid-Hypothesis-Test",
+    "link_text": "Repository"
   }
 },
 {
@@ -263,8 +263,8 @@
     "order": 20,
     "heading": "Planned: SAR flood mapping",
     "body": "Sentinel-1 SAR flood mapping with Airflow and MLflow on GCP.",
-    "link_url": "",
-    "link_text": ""
+    "link_url": "https://github.com/RonMillikan-ssrat/sar-flood-pipeline",
+    "link_text": "Repository"
   }
 },
 {
