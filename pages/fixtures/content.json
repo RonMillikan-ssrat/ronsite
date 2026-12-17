@@ -1,0 +1,374 @@
+[
+{
+  "model": "pages.page",
+  "pk": 1,
+  "fields": {
+    "slug": "home",
+    "title": "Ron Millikan",
+    "nav_label": "Home",
+    "nav_order": 0,
+    "show_in_nav": true,
+    "intro": "Geophysicist turned software and ML infrastructure engineer. I build the plumbing that gets scientific models trained, run, and trusted — from seismic data to weather models on H100 clusters."
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 2,
+  "fields": {
+    "slug": "about",
+    "title": "About",
+    "nav_label": "",
+    "nav_order": 10,
+    "show_in_nav": true,
+    "intro": "A short version of a long career across geophysics, software, and high-performance computing."
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 3,
+  "fields": {
+    "slug": "projects",
+    "title": "Projects",
+    "nav_label": "",
+    "nav_order": 20,
+    "show_in_nav": true,
+    "intro": "Portfolio projects. Repos live on [GitHub](https://github.com/RonMillikan-ssrat)."
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 4,
+  "fields": {
+    "slug": "experience",
+    "title": "Experience",
+    "nav_label": "",
+    "nav_order": 30,
+    "show_in_nav": true,
+    "intro": "Selected roles."
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 5,
+  "fields": {
+    "slug": "contact",
+    "title": "Contact",
+    "nav_label": "",
+    "nav_order": 40,
+    "show_in_nav": true,
+    "intro": "The best ways to reach me."
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 1,
+  "fields": {
+    "page": 1,
+    "column": "left",
+    "order": 10,
+    "heading": "Focus areas",
+    "body": "- Distributed training (PyTorch DDP, torchrun, multi-node H100)\n- Weather & climate ML (CorrDiff, Neural-LAM)\n- Seismic data and geophysical software\n- HPC operations with SLURM",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 2,
+  "fields": {
+    "page": 1,
+    "column": "center",
+    "order": 10,
+    "heading": "What I do",
+    "body": "I've spent my career embedded with the teams that use the software — on-site with customers at IBM, inside Halliburton's engineering team while at Kelvin, and training 100+ research scientists at NOAA. I like turning hard infrastructure into something scientists can actually use.",
+    "link_url": "/about/",
+    "link_text": "More about me"
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 3,
+  "fields": {
+    "page": 1,
+    "column": "center",
+    "order": 20,
+    "heading": "Recent work",
+    "body": "Portfolio projects in seismic fault evaluation, SEG-Y tooling in Rust, OSDU time-to-depth workflows, and agent evaluation for weather data.",
+    "link_url": "/projects/",
+    "link_text": "See projects"
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 4,
+  "fields": {
+    "page": 1,
+    "column": "right",
+    "order": 10,
+    "heading": "Background",
+    "body": "- M.S. Geophysics\n- B.S. Computer Science\n- 6 years at Chevron\n- NOAA RDHPCS ML/AI architect",
+    "link_url": "/experience/",
+    "link_text": "Experience"
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 5,
+  "fields": {
+    "page": 1,
+    "column": "right",
+    "order": 20,
+    "heading": "Get in touch",
+    "body": "Code and project repos are on GitHub.",
+    "link_url": "https://github.com/RonMillikan-ssrat",
+    "link_text": "GitHub profile"
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 6,
+  "fields": {
+    "page": 2,
+    "column": "left",
+    "order": 10,
+    "heading": "Education",
+    "body": "- M.S. Geophysics\n- B.S. Computer Science\n- Geology coursework (one class shy of a B.S.)\n- Taught geology lab at Colorado State University for two years",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 7,
+  "fields": {
+    "page": 2,
+    "column": "center",
+    "order": 10,
+    "heading": "Who I am",
+    "body": "I'm a Houston-based solutions architect with a geophysics background. At Chevron I worked as a geophysicist and geophysical software engineer — building velocity models, working on the seismic imaging codebase, and shipping a 3D filter with a GUI that geophysicists used for 3D depth-uncertainty work.\n\nSince then I've worked on industrial IoT edge inference at Kelvin and on ML infrastructure for weather and climate research at NOAA.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 8,
+  "fields": {
+    "page": 2,
+    "column": "center",
+    "order": 20,
+    "heading": "How I work",
+    "body": "I'm an educator as much as an engineer. Most of my roles have put me inside the customer's team: writing code with them, teaching them the tools, and making sure what we build gets used.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 9,
+  "fields": {
+    "page": 2,
+    "column": "right",
+    "order": 10,
+    "heading": "Languages & tools",
+    "body": "- Python, C, C++, Rust\n- PyTorch, Jupyter\n- SLURM, Nsight, Docker\n- GRIB2 / NetCDF, SEG-Y\n- COBOL, DB2, SQL",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 10,
+  "fields": {
+    "page": 3,
+    "column": "left",
+    "order": 10,
+    "heading": "seismic-fault-eval-pipeline",
+    "body": "Evaluation and monitoring pipeline for seismic fault-detection models.",
+    "link_url": "https://github.com/RonMillikan-ssrat/seismic-fault-eval-pipeline",
+    "link_text": "Repository"
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 11,
+  "fields": {
+    "page": 3,
+    "column": "left",
+    "order": 20,
+    "heading": "segyscope",
+    "body": "A SEG-Y toolkit written in Rust: a reader/inspector CLI with Python bindings.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 12,
+  "fields": {
+    "page": 3,
+    "column": "center",
+    "order": 10,
+    "heading": "OSDU Volve time-to-depth",
+    "body": "Time-to-depth workflow on the Volve dataset with ML-based mistie correction, built around the OSDU data platform.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 13,
+  "fields": {
+    "page": 3,
+    "column": "center",
+    "order": 20,
+    "heading": "weather-agent-evals",
+    "body": "Agent and evaluation work on weather data — building and measuring AI agents against reproducible tests.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 14,
+  "fields": {
+    "page": 3,
+    "column": "center",
+    "order": 30,
+    "heading": "Utah FORGE geothermal",
+    "body": "Comparing drilling data from well 16B against the 2022 microseismic cloud at the Utah FORGE enhanced geothermal site.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 15,
+  "fields": {
+    "page": 3,
+    "column": "right",
+    "order": 10,
+    "heading": "Planned: port congestion monitor",
+    "body": "Satellite imagery plus transportation data on Databricks (GCP), with scheduled runs, CI/CD model promotion and rollback, and a monitoring dashboard.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 16,
+  "fields": {
+    "page": 3,
+    "column": "right",
+    "order": 20,
+    "heading": "Planned: SAR flood mapping",
+    "body": "Sentinel-1 SAR flood mapping with Airflow and MLflow on GCP.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 17,
+  "fields": {
+    "page": 4,
+    "column": "left",
+    "order": 10,
+    "heading": "IBM · 1996–2002",
+    "body": "On-site at Eckerd Drug for pharmacy integration (1996–1999), then built a printer solution on-site at Colorstream (1999–2002). Mainframe COBOL, DB2, SQL, and C++ embedded-SQL applications.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 18,
+  "fields": {
+    "page": 4,
+    "column": "center",
+    "order": 10,
+    "heading": "NOAA RDHPCS · 2023–2026",
+    "body": "Senior Solutions Architect (ML/AI contractor). ML infrastructure across the Hera, Ursa, and Jet clusters with H100 NVL nodes under SLURM: distributed training pipelines, weather/climate models (CorrDiff, Neural-LAM), ERA5/HRRR data in GRIB2 and NetCDF, profiling with Nsight. Consulted with and trained 100+ research scientists.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 19,
+  "fields": {
+    "page": 4,
+    "column": "center",
+    "order": 20,
+    "heading": "Kelvin Inc. · 2021–2023",
+    "body": "Embedded for over a year with Halliburton's engineering team as the liaison between the two companies. Taught Python and Kelvin's platform, and supported on-edge model inference and reporting for frac work on gas wells operated by Santos.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 20,
+  "fields": {
+    "page": 4,
+    "column": "right",
+    "order": 10,
+    "heading": "Chevron · 6 years",
+    "body": "Geophysicist and geophysical software engineer. Built velocity models, worked on the seismic imaging and inversion codebase, and built a 3D seismic filter with a graphical interface for depth-uncertainty analysis.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 21,
+  "fields": {
+    "page": 4,
+    "column": "right",
+    "order": 20,
+    "heading": "Colorado State University",
+    "body": "Taught geology lab for two years.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 22,
+  "fields": {
+    "page": 5,
+    "column": "left",
+    "order": 10,
+    "heading": "GitHub",
+    "body": "Code, projects, and portfolio work.",
+    "link_url": "https://github.com/RonMillikan-ssrat",
+    "link_text": "RonMillikan-ssrat"
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 23,
+  "fields": {
+    "page": 5,
+    "column": "center",
+    "order": 10,
+    "heading": "Email",
+    "body": "TODO: add your email address here (edit this block in the admin).",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 24,
+  "fields": {
+    "page": 5,
+    "column": "right",
+    "order": 10,
+    "heading": "Location",
+    "body": "Houston, Texas · open to remote work.",
+    "link_url": "",
+    "link_text": ""
+  }
+}
+]

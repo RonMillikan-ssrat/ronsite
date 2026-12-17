@@ -1,0 +1,21 @@
+{% extends "pages/base.html" %}
+{% load markdown_extras %}
+
+{% block title %}{% if page.is_home %}{{ SITE_NAME }}{% else %}{{ page.title }} · {{ SITE_NAME }}{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<div class="intro">{{ page.intro|markdownify }}</div>{% endif %}
+  </section>
+
+  <div class="columns">
+    {% for column_name, blocks in columns %}
+      <div class="col col-{{ column_name }}">
+        {% for block in blocks %}
+          {% include "pages/_block.html" %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="description" content="{{ SITE_TAGLINE }}">
+  <link rel="stylesheet" href="{% static 'pages/css/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">{{ SITE_NAME }}</span>
+        <span class="brand-tag">{{ SITE_TAGLINE }}</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        {% for p in nav_pages %}
+          <a href="{{ p.get_absolute_url }}"{% if page and p.pk == page.pk %} aria-current="page"{% endif %}>{{ p.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; {{ current_year }} {{ SITE_NAME }}</span>
+      <a href="{{ GITHUB_URL }}">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
