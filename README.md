@@ -1,4 +1,4 @@
-# ronsite — personal site for 17p6mev.com
+# ronsite — personal site for 17.six-mev.com
 
 A Django project with a multi-page site. Every page has a three-column layout.
 Content lives in the database and you edit it in the Django admin. GitHub Pages
@@ -9,7 +9,7 @@ exports the site to plain HTML, and a GitHub Action publishes that HTML.
  edit in /admin/  ──make save──▶  pages/fixtures/content.json  ──git push──▶  GitHub Action
                                                                               migrate + loaddata
                                                                               distill-local → public/
-                                                                              deploy to Pages → 17p6mev.com
+                                                                              deploy to Pages → 17.six-mev.com
 ```
 
 ## Quick start (Ubuntu)
@@ -75,8 +75,8 @@ Only one repo can own the custom domain at a time. Your Hugo site in
   custom domain from the Hugo repo's Pages settings and add it to the new repo's.
 
 In either repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**,
-and set **Custom domain = 17p6mev.com**. The Hostinger DNS records that already point
-at GitHub Pages stay the same.
+and set **Custom domain = 17.six-mev.com**. DNS: in Hostinger, the `six-mev.com` zone has a
+CNAME record `17` → `ronmillikan-ssrat.github.io`.
 
 Preview the exported site locally with `make preview`, then open http://127.0.0.1:8001.
 
@@ -85,7 +85,7 @@ Preview the exported site locally with `make preview`, then open http://127.0.0.
 To run Django as a live server, so forms and search work, you need hosting that runs Python.
 Hostinger's VPS plans do. Typical setup: `gunicorn ronsite.wsgi`
 behind nginx, with `DJANGO_DEBUG=0`, a real `DJANGO_SECRET_KEY`, and
-`DJANGO_ALLOWED_HOSTS=17p6mev.com,www.17p6mev.com`. Run `collectstatic` and have nginx serve
+`DJANGO_ALLOWED_HOSTS=17.six-mev.com`. Run `collectstatic` and have nginx serve
 `staticfiles/` at `/static/`. Then point the Hostinger DNS A record at the VPS instead of
 GitHub.
 

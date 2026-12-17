@@ -41,7 +41,7 @@ jobs:
       - name: Export static site
         run: |
           python manage.py distill-local public --force --collectstatic
-          echo "17p6mev.com" > public/CNAME
+          echo "17.six-mev.com" > public/CNAME
           touch public/.nojekyll
 
       - uses: actions/upload-pages-artifact@v5

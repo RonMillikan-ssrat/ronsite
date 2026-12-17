@@ -8,7 +8,7 @@ Two ways to run this project:
 Environment variables (all optional for local dev):
   DJANGO_SECRET_KEY     secret key (required when DJANGO_DEBUG=0)
   DJANGO_DEBUG          "1" (default) or "0"
-  DJANGO_ALLOWED_HOSTS  comma-separated, e.g. "17p6mev.com,www.17p6mev.com"
+  DJANGO_ALLOWED_HOSTS  comma-separated, e.g. "17.six-mev.com"
 """
 import os
 from pathlib import Path
@@ -98,5 +98,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # ---- Site-wide values used by templates (via pages.context_processors.site) ----
 SITE_NAME = "Ron Millikan"
 SITE_TAGLINE = "Geophysics · HPC · Machine Learning Infrastructure"
-SITE_DOMAIN = "17p6mev.com"
+SITE_DOMAIN = "17.six-mev.com"
 GITHUB_URL = "https://github.com/RonMillikan-ssrat"
