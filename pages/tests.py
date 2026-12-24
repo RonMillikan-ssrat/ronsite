@@ -36,7 +36,7 @@ class PageTests(TestCase):
     def test_flood_images_exist_and_are_credited(self):
         html = self.client.get("/projects/").content.decode()
         images = set(re.findall(r"/static/(pages/img/flood/[\w-]+\.webp)", html))
-        self.assertEqual(len(images), 7)
+        self.assertEqual(len(images), 10)
         for path in images:
             self.assertIsNotNone(finders.find(path), path)
         self.assertIn("creativecommons.org/licenses/by/4.0/", html)
