@@ -32,7 +32,8 @@
     "nav_label": "",
     "nav_order": 20,
     "show_in_nav": true,
-    "intro": "Portfolio projects. Repos live on [GitHub](https://github.com/RonMillikan-ssrat)."
+    "intro": "Portfolio projects. Repos live on [GitHub](https://github.com/RonMillikan-ssrat).",
+    "feature": "flood"
   }
 },
 {

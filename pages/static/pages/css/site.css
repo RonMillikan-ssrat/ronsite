@@ -88,6 +88,69 @@ code { font-family: var(--mono); font-size: .9em; }
 .card-body li { margin: .2rem 0; }
 .card-link { display: inline-block; margin-top: .75rem; font-weight: 600; text-decoration: none; }
 
+/* ---------- Flood mapping section (Projects page) ---------- */
+.flood { display: grid; gap: 2rem; padding-bottom: 3rem; }
+.flood figure { margin: 0; }
+.flood img { display: block; width: 100%; height: auto; }
+.flood figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+.flood figcaption strong { color: var(--ink); }
+.flood-head { max-width: 70ch; }
+.flood-head h2, .columns-title { margin: 0 0 .5rem; font-size: 1.5rem; line-height: 1.25; }
+.flood-head p { margin: 0; }
+.columns-title { margin-bottom: 1rem; }
+
+/* Two stacked images; the range input over them moves the split. */
+.compare { --split: 50%; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--ink); }
+.compare-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.compare-line {
+  position: absolute; inset-block: 0; left: var(--split); width: 2px; margin-left: -1px;
+  background: #fff; pointer-events: none;
+}
+.compare-line::after {
+  content: "\2194"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; color: var(--ink);
+  display: grid; place-items: center; font-size: 1.25rem; line-height: 1;
+}
+.compare-tag {
+  position: absolute; top: .75rem; padding: .15rem .6rem; border-radius: var(--radius);
+  background: rgba(29,35,39,.85); color: #fff; font-size: .85rem; pointer-events: none;
+}
+.compare-tag-left { left: .75rem; }
+.compare-tag-right { right: .75rem; }
+.compare input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; touch-action: pan-y;
+}
+.compare:focus-within { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+
+.flood-status { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.flood-status-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; }
+.flood-status h3 { margin: 0; font-size: 1.1rem; }
+.flood-status a { color: #a9d3e6; }
+.flood-status a:hover { color: #fff; }
+.flood-status-note { margin: .75rem 0 0; color: #b9c3c8; }
+.flood-status dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 1.5rem; margin: 1rem 0 0; }
+.flood-status dl[hidden] { display: none; }
+.flood-status dt { color: #b9c3c8; font-size: .9rem; }
+.flood-status dd { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.flood-status .flood-detail { font-size: .875rem; font-weight: 400; color: #b9c3c8; line-height: 1.45; margin-top: .2rem; }
+
+.flood-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.flood-gallery img { border-radius: var(--radius); }
+.flood-miss { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: center; }
+.flood-miss figcaption { margin: 0; font-size: 1rem; }
+.flood-miss h3 { margin: 0 0 .5rem; color: var(--ink); font-size: 1.25rem; }
+.flood-miss p { margin: 0 0 .75rem; }
+.flood-credit { margin: 0; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 960px) {
+  .flood-status dl { grid-template-columns: 1fr 1fr; }
+  .flood-miss { grid-template-columns: 1fr; gap: .9rem; }
+}
+@media (max-width: 620px) {
+  .flood-gallery { grid-template-columns: 1fr; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 .footer-inner { display: flex; justify-content: space-between; padding-block: 1.25rem; }
