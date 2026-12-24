@@ -1,0 +1,12 @@
+{% load assets %}{% comment %}
+Radar image with a slider over it that shows the model's water.
+radar_file, water_file: static paths of two images of the same size (width, height).
+name, radar_alt, water_alt: text for screen readers.  start: first slider position in percent.
+{% endcomment %}<div class="compare" data-compare>
+  <img src="{% asset radar_file %}" width="{{ width }}" height="{{ height }}"{% if lazy %} loading="lazy"{% endif %} alt="{{ radar_alt }}">
+  <img class="compare-top" src="{% asset water_file %}" width="{{ width }}" height="{{ height }}"{% if lazy %} loading="lazy"{% endif %} alt="{{ water_alt }}">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="{{ start|default:50 }}" step="1" aria-label="{{ name }}: share of the image showing the model's water">
+</div>

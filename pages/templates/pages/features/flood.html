@@ -8,19 +8,11 @@
   </div>
 
   <figure class="flood-hero">
-    <div class="compare" data-compare>
-      <img src="{% asset 'pages/img/flood/sundarbans-radar.webp' %}" width="2000" height="1163"
-           alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south.">
-      <img class="compare-top" src="{% asset 'pages/img/flood/sundarbans-water.webp' %}" width="2000" height="1163"
-           alt="The same image with the model's water shown in blue, along many of the channels and part of the sea.">
-      <span class="compare-line" aria-hidden="true"></span>
-      <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
-      <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
-      <input type="range" min="0" max="100" value="50" step="1" aria-label="Sundarbans: share of the image showing the model's water">
-    </div>
+    {% include "pages/features/_compare.html" with radar_file="pages/img/flood/sundarbans-radar.webp" water_file="pages/img/flood/sundarbans-water.webp" width=2000 height=1163 name="Sundarbans" radar_alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south." water_alt="The same image with the model's water shown in blue, along many of the channels and part of the sea." %}
     <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
-      Drag to compare. The model follows many of the calm channels, but misses water
-      that wind has roughened, which looks brighter to radar.</figcaption>
+      Drag to compare. The model follows many of the channels, but misses most of the open
+      water in the full scene. The likely main cause is the satellite’s steep view, which makes
+      water look bright to radar. Wind can add to that.</figcaption>
   </figure>
 
   <div class="flood-status" id="flood-status" data-src="https://floodintel-status-423360723965.s3.amazonaws.com/status.json">
@@ -34,33 +26,21 @@
 
   <div class="flood-gallery">
     <figure>
-      <a href="{% asset 'pages/img/flood/namib.webp' %}"><img src="{% asset 'pages/img/flood/namib.webp' %}" width="1200" height="900" loading="lazy"
-        alt="Radar image of long parallel dune ridges, cut by a pale dry valley."></a>
-      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dune ridges around the dry valley that leads to Sossusvlei. 17 August 2026.</figcaption>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/java-radar.webp" water_file="pages/img/flood/java-water.webp" width=1200 height=900 name="East Java" radar_alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south." water_alt="The same image with the model's water shown in blue, on one part of the sea." lazy=True start=88 %}
+      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. The model finds only part of the Indian Ocean. 28 August 2026.</figcaption>
     </figure>
     <figure>
-      <a href="{% asset 'pages/img/flood/java.webp' %}"><img src="{% asset 'pages/img/flood/java.webp' %}" width="1200" height="901" loading="lazy"
-        alt="Radar image of volcanoes with deeply grooved slopes around a wide, flat crater."></a>
-      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. 28 August 2026.</figcaption>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/malacca-radar.webp" water_file="pages/img/flood/malacca-water.webp" width=1200 height=900 name="Strait of Malacca" radar_alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore." water_alt="The same image. The model marks no water, so nothing is blue." lazy=True %}
+      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, but the model marks none of it. Bright dots are ships, and Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
     </figure>
     <figure>
-      <a href="{% asset 'pages/img/flood/malacca.webp' %}"><img src="{% asset 'pages/img/flood/malacca.webp' %}" width="1200" height="900" loading="lazy"
-        alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore."></a>
-      <figcaption><strong>Strait of Malacca.</strong> Bright dots are ships. Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/namib-radar.webp" water_file="pages/img/flood/namib-water.webp" width=1200 height=900 name="Namib Sand Sea" radar_alt="Radar image of long parallel dune ridges, cut by a pale dry valley." water_alt="The same image with the model's water shown as small blue patches between the dunes." lazy=True %}
+      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dunes around the dry valley that leads to Sossusvlei. The blue specks are almost certainly false: they sit in dark hollows and shadows between the dunes. 17 August 2026.</figcaption>
     </figure>
   </div>
 
   <figure class="flood-miss">
-    <div class="compare" data-compare>
-      <img src="{% asset 'pages/img/flood/atacama-radar.webp' %}" width="1600" height="1167" loading="lazy"
-           alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle.">
-      <img class="compare-top" src="{% asset 'pages/img/flood/atacama-water.webp' %}" width="1600" height="1167" loading="lazy"
-           alt="The same image with the model's water shown in blue across dry desert.">
-      <span class="compare-line" aria-hidden="true"></span>
-      <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
-      <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
-      <input type="range" min="0" max="100" value="50" step="1" aria-label="Atacama: share of the image showing the model's water">
-    </div>
+    {% include "pages/features/_compare.html" with radar_file="pages/img/flood/atacama-radar.webp" water_file="pages/img/flood/atacama-water.webp" width=1600 height=1167 name="Atacama" radar_alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle." water_alt="The same image with the model's water shown in blue across dry desert." lazy=True %}
     <figcaption>
       <h3>Where it still goes wrong</h3>
       <p>This is the Atacama Desert in Chile, one of the driest places on Earth, on
