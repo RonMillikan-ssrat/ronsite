@@ -40,3 +40,11 @@ class PageTests(TestCase):
         for path in images:
             self.assertIsNotNone(finders.find(path), path)
         self.assertIn("creativecommons.org/licenses/by/4.0/", html)
+
+    def test_static_files_have_a_version(self):
+        for page in Page.objects.all():
+            html = self.client.get(page.get_absolute_url()).content.decode()
+            urls = re.findall(r'(?:src|href)="(/static/[^"]+)"', html)
+            self.assertTrue(urls)
+            for url in urls:
+                self.assertRegex(url, r"\?v=[0-9a-f]{10}$")

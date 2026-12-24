@@ -1,4 +1,4 @@
-{% load static %}<section class="flood" aria-labelledby="flood-title">
+{% load assets %}<section class="flood" aria-labelledby="flood-title">
   <div class="flood-head">
     <h2 id="flood-title">Mapping water from radar satellites</h2>
     <p>Radar sees through cloud and darkness, so it can look at the ground during a storm.
@@ -9,9 +9,9 @@
 
   <figure class="flood-hero">
     <div class="compare" data-compare>
-      <img src="{% static 'pages/img/flood/sundarbans-radar.webp' %}" width="2000" height="1163"
+      <img src="{% asset 'pages/img/flood/sundarbans-radar.webp' %}" width="2000" height="1163"
            alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south.">
-      <img class="compare-top" src="{% static 'pages/img/flood/sundarbans-water.webp' %}" width="2000" height="1163"
+      <img class="compare-top" src="{% asset 'pages/img/flood/sundarbans-water.webp' %}" width="2000" height="1163"
            alt="The same image with the model's water shown in blue, along many of the channels and part of the sea.">
       <span class="compare-line" aria-hidden="true"></span>
       <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
@@ -34,17 +34,17 @@
 
   <div class="flood-gallery">
     <figure>
-      <a href="{% static 'pages/img/flood/namib.webp' %}"><img src="{% static 'pages/img/flood/namib.webp' %}" width="1200" height="900" loading="lazy"
+      <a href="{% asset 'pages/img/flood/namib.webp' %}"><img src="{% asset 'pages/img/flood/namib.webp' %}" width="1200" height="900" loading="lazy"
         alt="Radar image of long parallel dune ridges, cut by a pale dry valley."></a>
       <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dune ridges around the dry valley that leads to Sossusvlei. 17 August 2026.</figcaption>
     </figure>
     <figure>
-      <a href="{% static 'pages/img/flood/java.webp' %}"><img src="{% static 'pages/img/flood/java.webp' %}" width="1200" height="901" loading="lazy"
+      <a href="{% asset 'pages/img/flood/java.webp' %}"><img src="{% asset 'pages/img/flood/java.webp' %}" width="1200" height="901" loading="lazy"
         alt="Radar image of volcanoes with deeply grooved slopes around a wide, flat crater."></a>
       <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. 28 August 2026.</figcaption>
     </figure>
     <figure>
-      <a href="{% static 'pages/img/flood/malacca.webp' %}"><img src="{% static 'pages/img/flood/malacca.webp' %}" width="1200" height="900" loading="lazy"
+      <a href="{% asset 'pages/img/flood/malacca.webp' %}"><img src="{% asset 'pages/img/flood/malacca.webp' %}" width="1200" height="900" loading="lazy"
         alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore."></a>
       <figcaption><strong>Strait of Malacca.</strong> Bright dots are ships. Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
     </figure>
@@ -52,9 +52,9 @@
 
   <figure class="flood-miss">
     <div class="compare" data-compare>
-      <img src="{% static 'pages/img/flood/atacama-radar.webp' %}" width="1600" height="1167" loading="lazy"
+      <img src="{% asset 'pages/img/flood/atacama-radar.webp' %}" width="1600" height="1167" loading="lazy"
            alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle.">
-      <img class="compare-top" src="{% static 'pages/img/flood/atacama-water.webp' %}" width="1600" height="1167" loading="lazy"
+      <img class="compare-top" src="{% asset 'pages/img/flood/atacama-water.webp' %}" width="1600" height="1167" loading="lazy"
            alt="The same image with the model's water shown in blue across dry desert.">
       <span class="compare-line" aria-hidden="true"></span>
       <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
@@ -76,6 +76,6 @@
     <a href="https://registry.opendata.aws/iceye-opendata/">ICEYE SAR Open Dataset</a>.
     Rotated to north-up, cropped and contrast-stretched; water overlay added.</p>
 </section>
-<script src="{% static 'pages/js/flood.js' %}" defer></script>
+<script src="{% asset 'pages/js/flood.js' %}" defer></script>
 
 <h2 class="columns-title">Other projects</h2>
