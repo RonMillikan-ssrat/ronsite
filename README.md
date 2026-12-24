@@ -45,6 +45,7 @@ You can also edit `content.json` by hand and run `make reset` to reload it.
 | `pages/views.py` | Groups a page's blocks into left/center/right and renders them |
 | `pages/urls.py` | `distill_path` routes: `/`, `/<slug>/`, `/404.html` |
 | `pages/templates/pages/` | `base.html` (header/nav/footer), `page.html` (3 columns), `_block.html` (card) |
+| `pages/templatetags/assets.py` | `{% asset %}`: use it instead of `{% static %}`, so browsers never pair a new page with an old CSS or JS file |
 | `pages/templates/pages/features/` | Full-width sections a page can turn on with its `feature` field, such as `flood.html` |
 | `pages/static/pages/js/flood.js` | Fills the flood section with live status, and drives its image sliders |
 | `pages/static/pages/css/site.css` | All styling. Colors are at the top, column widths are in `.columns` |
