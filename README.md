@@ -45,6 +45,8 @@ You can also edit `content.json` by hand and run `make reset` to reload it.
 | `pages/views.py` | Groups a page's blocks into left/center/right and renders them |
 | `pages/urls.py` | `distill_path` routes: `/`, `/<slug>/`, `/404.html` |
 | `pages/templates/pages/` | `base.html` (header/nav/footer), `page.html` (3 columns), `_block.html` (card) |
+| `pages/templates/pages/features/` | Full-width sections a page can turn on with its `feature` field, such as `flood.html` |
+| `pages/static/pages/js/flood.js` | Fills the flood section with live status, and drives its image sliders |
 | `pages/static/pages/css/site.css` | All styling. Colors are at the top, column widths are in `.columns` |
 | `pages/fixtures/content.json` | Site content |
 | `.github/workflows/deploy.yml` | Build + publish to GitHub Pages |
@@ -55,6 +57,13 @@ You can also edit `content.json` by hand and run `make reset` to reload it.
 `[("left", [...blocks]), ("center", [...]), ("right", [...])]`.
 The CSS grid in `.columns` sets the widths (`1fr 1.4fr 1fr`). Below 960px the layout
 switches to two columns with the center column on top. Below 620px it's one column.
+
+### The flood mapping section
+
+The Projects page has `feature = flood`, which adds `features/flood.html` above the columns.
+The figures are read in the visitor's browser from the flood project's public `status.json`,
+so they update after each mapping run without a deploy. The pictures are fixed files in
+`pages/static/pages/img/flood/`, made from ICEYE open data (CC BY 4.0, so keep the credit line).
 
 ### Adding a page with custom logic
 

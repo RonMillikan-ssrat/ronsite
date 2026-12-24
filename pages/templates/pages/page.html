@@ -9,6 +9,8 @@
     {% if page.intro %}<div class="intro">{{ page.intro|markdownify }}</div>{% endif %}
   </section>
 
+  {% if page.feature_template %}{% include page.feature_template %}{% endif %}
+
   <div class="columns">
     {% for column_name, blocks in columns %}
       <div class="col col-{{ column_name }}">

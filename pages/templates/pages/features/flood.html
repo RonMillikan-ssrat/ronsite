@@ -1,0 +1,81 @@
+{% load static %}<section class="flood" aria-labelledby="flood-title">
+  <div class="flood-head">
+    <h2 id="flood-title">Mapping water from radar satellites</h2>
+    <p>Radar sees through cloud and darkness, so it can look at the ground during a storm.
+      This pipeline takes public ICEYE radar scenes, checks their calibration, and runs a
+      neural network that marks the water in each one. It runs on AWS, on a machine that
+      shuts itself down when the job ends.</p>
+  </div>
+
+  <figure class="flood-hero">
+    <div class="compare" data-compare>
+      <img src="{% static 'pages/img/flood/sundarbans-radar.webp' %}" width="2000" height="1163"
+           alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south.">
+      <img class="compare-top" src="{% static 'pages/img/flood/sundarbans-water.webp' %}" width="2000" height="1163"
+           alt="The same image with the model's water shown in blue, along many of the channels and part of the sea.">
+      <span class="compare-line" aria-hidden="true"></span>
+      <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+      <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+      <input type="range" min="0" max="100" value="50" step="1" aria-label="Sundarbans: share of the image showing the model's water">
+    </div>
+    <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
+      Drag to compare. The model follows many of the calm channels, but misses water
+      that wind has roughened, which looks brighter to radar.</figcaption>
+  </figure>
+
+  <div class="flood-status" id="flood-status" data-src="https://floodintel-status-423360723965.s3.amazonaws.com/status.json">
+    <div class="flood-status-head">
+      <h3>Pipeline status</h3>
+      <a href="https://floodintel-status-423360723965.s3.amazonaws.com/widget.html">All runs and maps &rarr;</a>
+    </div>
+    <p class="flood-status-note" data-note role="status">Live figures need JavaScript. The full status page is linked here.</p>
+    <dl data-figures hidden></dl>
+  </div>
+
+  <div class="flood-gallery">
+    <figure>
+      <a href="{% static 'pages/img/flood/namib.webp' %}"><img src="{% static 'pages/img/flood/namib.webp' %}" width="1200" height="900" loading="lazy"
+        alt="Radar image of long parallel dune ridges, cut by a pale dry valley."></a>
+      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dune ridges around the dry valley that leads to Sossusvlei. 17 August 2026.</figcaption>
+    </figure>
+    <figure>
+      <a href="{% static 'pages/img/flood/java.webp' %}"><img src="{% static 'pages/img/flood/java.webp' %}" width="1200" height="901" loading="lazy"
+        alt="Radar image of volcanoes with deeply grooved slopes around a wide, flat crater."></a>
+      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. 28 August 2026.</figcaption>
+    </figure>
+    <figure>
+      <a href="{% static 'pages/img/flood/malacca.webp' %}"><img src="{% static 'pages/img/flood/malacca.webp' %}" width="1200" height="900" loading="lazy"
+        alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore."></a>
+      <figcaption><strong>Strait of Malacca.</strong> Bright dots are ships. Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="flood-miss">
+    <div class="compare" data-compare>
+      <img src="{% static 'pages/img/flood/atacama-radar.webp' %}" width="1600" height="1167" loading="lazy"
+           alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle.">
+      <img class="compare-top" src="{% static 'pages/img/flood/atacama-water.webp' %}" width="1600" height="1167" loading="lazy"
+           alt="The same image with the model's water shown in blue across dry desert.">
+      <span class="compare-line" aria-hidden="true"></span>
+      <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+      <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+      <input type="range" min="0" max="100" value="50" step="1" aria-label="Atacama: share of the image showing the model's water">
+    </div>
+    <figcaption>
+      <h3>Where it still goes wrong</h3>
+      <p>This is the Atacama Desert in Chile, one of the driest places on Earth, on
+        18 August 2026. The model marked 21% of the full scene as water, and most of that is dry ground.</p>
+      <p>Smooth desert reflects little radar back to the satellite, and so does calm water.
+        The model also learned from a different satellite, Sentinel-1, because the open ICEYE
+        scenes have no flood labels.</p>
+    </figcaption>
+  </figure>
+
+  <p class="flood-credit">Radar images: contains ICEYE open data,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, from the
+    <a href="https://registry.opendata.aws/iceye-opendata/">ICEYE SAR Open Dataset</a>.
+    Rotated to north-up, cropped and contrast-stretched; water overlay added.</p>
+</section>
+<script src="{% static 'pages/js/flood.js' %}" defer></script>
+
+<h2 class="columns-title">Other projects</h2>

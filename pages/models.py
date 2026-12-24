@@ -4,6 +4,9 @@ from django.db import models
 class Page(models.Model):
     """One page of the site, e.g. Home, About, Projects. Appears in the top nav."""
 
+    # Each value is a template in pages/templates/pages/features/.
+    FEATURE_CHOICES = [("flood", "Flood mapping (live status and radar images)")]
+
     slug = models.SlugField(
         unique=True,
         help_text='URL part, e.g. "about" -> /about/. Use "home" for the front page.',
@@ -13,6 +16,12 @@ class Page(models.Model):
     nav_order = models.PositiveIntegerField(default=10)
     show_in_nav = models.BooleanField(default=True)
     intro = models.TextField(blank=True, help_text="Markdown. Shown full-width above the three columns.")
+    feature = models.CharField(
+        max_length=40,
+        blank=True,
+        choices=FEATURE_CHOICES,
+        help_text="Optional full-width section between the intro and the three columns.",
+    )
 
     class Meta:
         ordering = ["nav_order", "title"]
@@ -27,6 +36,10 @@ class Page(models.Model):
     @property
     def is_home(self):
         return self.slug == "home"
+
+    @property
+    def feature_template(self):
+        return f"pages/features/{self.feature}.html" if self.feature else ""
 
     def get_absolute_url(self):
         return "/" if self.is_home else f"/{self.slug}/"
