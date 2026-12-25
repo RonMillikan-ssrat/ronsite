@@ -48,3 +48,31 @@ class PageTests(TestCase):
             self.assertTrue(urls)
             for url in urls:
                 self.assertRegex(url, r"\?v=[0-9a-f]{10}$")
+
+
+class BlockImageTests(TestCase):
+    def setUp(self):
+        self.page = Page.objects.create(slug="imgtest", title="Img")
+
+    def test_image_renders_with_alt_and_hash(self):
+        Block.objects.create(page=self.page, column="left", heading="Pic",
+                             image="flood/namib-radar.webp", image_alt="Dunes from radar",
+                             image_caption="Namib")
+        r = self.client.get("/imgtest/")
+        self.assertContains(r, '/static/pages/img/flood/namib-radar.webp?v=')
+        self.assertContains(r, 'alt="Dunes from radar"')
+        self.assertContains(r, "<figcaption>Namib</figcaption>")
+
+    def test_clean_rejects_missing_file_and_missing_alt(self):
+        from django.core.exceptions import ValidationError
+        b = Block(page=self.page, image="site/nope.jpg", image_alt="x")
+        with self.assertRaises(ValidationError):
+            b.clean()
+        b = Block(page=self.page, image="flood/namib-radar.webp")
+        with self.assertRaises(ValidationError):
+            b.clean()
+
+    def test_clean_accepts_long_form_path(self):
+        b = Block(page=self.page, image="/pages/img/flood/namib-radar.webp", image_alt="x")
+        b.clean()
+        self.assertEqual(b.image, "flood/namib-radar.webp")

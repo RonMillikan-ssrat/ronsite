@@ -1,4 +1,8 @@
+from django.contrib.staticfiles import finders
+from django.core.exceptions import ValidationError
 from django.db import models
+
+IMG_PREFIX = "pages/img/"
 
 
 class Page(models.Model):
@@ -58,9 +62,36 @@ class Block(models.Model):
     body = models.TextField(blank=True, help_text="Markdown.")
     link_url = models.CharField(max_length=300, blank=True)
     link_text = models.CharField(max_length=80, blank=True)
+    image = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text='Optional. A file under pages/static/pages/img/, e.g. "site/headshot.jpg". '
+                  "Shown at the top of the card.",
+    )
+    image_alt = models.CharField(
+        max_length=300,
+        blank=True,
+        help_text="Required with an image: what the image shows, for screen readers and search engines.",
+    )
+    image_caption = models.CharField(max_length=200, blank=True, help_text="Optional, shown under the image.")
 
     class Meta:
         ordering = ["page", "column", "order"]
+
+    @property
+    def image_static_path(self):
+        """Path as Django's static system knows it, e.g. pages/img/site/headshot.jpg."""
+        return f"{IMG_PREFIX}{self.image}" if self.image else ""
+
+    def clean(self):
+        if self.image:
+            self.image = self.image.strip().lstrip("/")
+            if self.image.startswith(IMG_PREFIX):          # accept the long form too
+                self.image = self.image[len(IMG_PREFIX):]
+            if not finders.find(self.image_static_path):
+                raise ValidationError({"image": f"No file at pages/static/{self.image_static_path}"})
+            if not self.image_alt.strip():
+                raise ValidationError({"image_alt": "Describe the image."})
 
     def __str__(self):
         return f"{self.page.slug} / {self.column} / {self.heading or '(untitled)'}"

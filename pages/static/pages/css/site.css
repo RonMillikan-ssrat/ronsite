@@ -86,6 +86,15 @@ code { font-family: var(--mono); font-size: .9em; }
 .card-body > :last-child { margin-bottom: 0; }
 .card-body ul { padding-left: 1.2rem; }
 .card-body li { margin: .2rem 0; }
+/* Card image: runs edge to edge across the top of the card */
+.card-image { margin: -1.25rem -1.35rem 1rem; }
+.card-image img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.col-center .card-image img { border-radius: 0; }          /* sits under the accent bar */
+.card-image figcaption { padding: .4rem 1.35rem 0; font-size: .85rem; color: var(--muted); }
+.card-body img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .card-link { display: inline-block; margin-top: .75rem; font-weight: 600; text-decoration: none; }
 
 /* ---------- Flood mapping section (Projects page) ---------- */

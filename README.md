@@ -74,6 +74,47 @@ so they update after each mapping run without a deploy. The pictures are fixed f
 3. Plain Django features that need a live server (forms that POST, logins, search)
    won't work on GitHub Pages. For those, see *Running it live* below.
 
+## Images
+
+Images are ordinary Django **static files**: they sit in the repo, get copied into the
+export by `collectstatic`, and are served by GitHub Pages like the CSS.
+
+```
+pages/static/pages/img/
+├── site/      ← your general images (headshot, photos, diagrams)
+└── flood/     ← images used by the flood mapping section
+```
+
+**Put an image on a card**
+
+1. Copy the file into `pages/static/pages/img/site/` (use `.webp` or `.jpg`, roughly
+   1200–2000 px wide, and lowercase names with no spaces, e.g. `chevron-seismic.jpg`).
+2. In the admin, open the page and edit the block. Fill in:
+
+   | Field | Example |
+   |---|---|
+   | Image | `site/chevron-seismic.jpg` (path under `pages/static/pages/img/`) |
+   | Image alt | What the picture shows, in one sentence (required) |
+   | Image caption | Optional text under the image |
+
+   Saving checks that the file exists and that alt text is filled in. A preview appears
+   after you save.
+3. `make save`, then commit **both** the image file and `content.json`, and push.
+
+**An image inside Markdown text** (in a block body or page intro):
+
+```markdown
+![Velocity model from a 2D line](/static/pages/img/site/velocity-model.jpg)
+```
+
+Card images get `?v=<content hash>` added to their address (the `{% asset %}` tag), so a
+replaced file is never shown from a browser's old cache. Images in Markdown don't, so give
+a replaced Markdown image a new file name.
+
+Why not Django's `ImageField` and uploads (`MEDIA_ROOT`)? Uploaded files live outside the
+repo, and the static export to GitHub Pages doesn't include them. Static files keep
+everything in git and work the same locally and on the live site.
+
 ## Deploying to GitHub Pages
 
 Only one repo can own the custom domain at a time. Your Hugo site in

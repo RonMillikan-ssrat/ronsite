@@ -1,4 +1,8 @@
-{% load markdown_extras %}<article class="card">
+{% load markdown_extras assets %}<article class="card">
+  {% if block.image %}<figure class="card-image">
+    <img src="{% asset block.image_static_path %}" alt="{{ block.image_alt }}" loading="lazy">
+    {% if block.image_caption %}<figcaption>{{ block.image_caption }}</figcaption>{% endif %}
+  </figure>{% endif %}
   {% if block.heading %}<h2>{{ block.heading }}</h2>{% endif %}
   {% if block.body %}<div class="card-body">{{ block.body|markdownify }}</div>{% endif %}
   {% if block.link_url %}<a class="card-link" href="{{ block.link_url }}">{{ block.link_text|default:"Read more" }} &rarr;</a>{% endif %}
