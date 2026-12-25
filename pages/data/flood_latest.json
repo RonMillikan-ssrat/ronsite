@@ -1,0 +1,49 @@
+{
+  "run_id": "accuracy1",
+  "finished": "2026-12-25T23:21:11+00:00",
+  "model_version": "1",
+  "scenes": [
+    {
+      "scene": "ICEYE_V0JPV3_20260904T220228Z_10447290_X49_SC",
+      "place": "Northeastern Caspian Sea, Kazakhstan",
+      "acquired": "2026-09-04T22:02:28Z",
+      "lat": 46.37,
+      "lon": 52.261,
+      "water_frac": 0.0,
+      "recall": 0.0,
+      "false_water_rate": 0.0,
+      "radar": "pages/img/flood/latest/v0jpv3-20260904-radar.webp",
+      "water": "pages/img/flood/latest/v0jpv3-20260904-water.webp",
+      "width": 1200,
+      "height": 1118
+    },
+    {
+      "scene": "ICEYE_TYFTB0_20260904T114036Z_10443925_X63_SC",
+      "place": "Taklamakan Desert, China",
+      "acquired": "2026-09-04T11:40:36Z",
+      "lat": 38.983,
+      "lon": 82.271,
+      "water_frac": 0.0,
+      "recall": null,
+      "false_water_rate": 0.0,
+      "radar": "pages/img/flood/latest/tyftb0-20260904-radar.webp",
+      "water": "pages/img/flood/latest/tyftb0-20260904-water.webp",
+      "width": 1142,
+      "height": 1200
+    },
+    {
+      "scene": "ICEYE_KXZ4Q1_20260829T110134Z_10411640_X53_SCW",
+      "place": "Lake Victoria, East Africa",
+      "acquired": "2026-08-29T11:01:34Z",
+      "lat": -1.001,
+      "lon": 32.6,
+      "water_frac": 0.013522393621766956,
+      "recall": 0.016876685322464197,
+      "false_water_rate": 8.120484818022876e-05,
+      "radar": "pages/img/flood/latest/kxz4q1-20260829-radar.webp",
+      "water": "pages/img/flood/latest/kxz4q1-20260829-water.webp",
+      "width": 907,
+      "height": 1200
+    }
+  ]
+}

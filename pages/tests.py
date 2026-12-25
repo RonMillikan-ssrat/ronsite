@@ -1,8 +1,15 @@
+import io
+import json
 import re
+import tempfile
+from pathlib import Path
+from unittest import mock
 
 from django.contrib.staticfiles import finders
-from django.test import TestCase
+from django.core.management import CommandError, call_command
+from django.test import SimpleTestCase, TestCase, override_settings
 
+from . import flood
 from .models import Block, Page
 
 
@@ -76,3 +83,133 @@ class BlockImageTests(TestCase):
         b = Block(page=self.page, image="/pages/img/flood/namib-radar.webp", image_alt="x")
         b.clean()
         self.assertEqual(b.image, "flood/namib-radar.webp")
+
+
+class FloodCaptionTests(SimpleTestCase):
+    def test_percent_never_rounds_something_to_nothing(self):
+        shares = (0, 0.00008, 0.0169, 0.0996, 0.61, 1)
+        self.assertEqual([flood.percent(x) for x in shares],
+                         ["0%", "less than 0.1%", "1.7%", "10.0%", "61%", "100%"])
+
+    def test_result_says_what_the_scores_say(self):
+        def result(marked, found, wrong):
+            return flood.result({"water_frac": marked, "recall": found, "false_water_rate": wrong})
+
+        self.assertEqual(result(0.0, 0.0, 0.0),
+                         "The model marked no water, although there is known permanent water here.")
+        self.assertEqual(result(0.21, 0.147, 0.214),
+                         "The model marked 21% of the scene as water and found 15% of the known permanent "
+                         "water. It also marked 21% of the land that is normally dry.")
+        self.assertEqual(result(0.0, None, 0.0),
+                         "The model marked no water. There is almost no known permanent water here.")
+        self.assertEqual(result(0.05, None, None), "The model marked 5.0% of the scene as water.")
+
+    def test_position(self):
+        self.assertEqual(flood.position(-1.001, 32.6), "1.0° S, 32.6° E")
+
+
+class FetchFloodRunTests(TestCase):
+    """The command against a status.json on disk, writing into a throwaway site."""
+
+    fixtures = ["content"]
+    WEBP = b"RIFF\x00\x00\x00\x00WEBP"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.bucket, self.site = Path(tmp.name, "bucket"), Path(tmp.name, "site")
+        (self.bucket / "pictures").mkdir(parents=True)
+        self.images = self.site / "pages" / "static" / flood.IMAGE_DIR
+        (self.site / "pages" / "data").mkdir(parents=True)
+        self.latest = self.site / "pages" / "data" / "flood_latest.json"
+        latest = mock.patch.object(flood, "LATEST", self.latest)
+        latest.start()
+        self.addCleanup(latest.stop)
+        base = override_settings(BASE_DIR=self.site)
+        base.enable()
+        self.addCleanup(base.disable)
+
+    def scene(self, name, **extra):
+        pictures = {"width": 1200, "height": 900, "lat": 46.4, "lon": 52.3}
+        for kind in ("radar", "water"):
+            pictures[kind] = f"pictures/{name}-{kind}.webp"
+            (self.bucket / pictures[kind]).write_bytes(self.WEBP + name.encode())
+        return {"scene": name, "acquired": "2026-09-04T22:02:28Z", "water_frac_unet": 0.1,
+                "accuracy": {"recall": 0.5, "false_water_rate": 0.0}, "pictures": pictures, **extra}
+
+    def fetch(self, run_id, scenes):
+        (self.bucket / "status.json").write_text(json.dumps({
+            "model": {"version": "1"},
+            "last_run": {"run_id": run_id, "finished": "2026-12-25T23:21:11+00:00"},
+            "scenes": scenes,
+        }))
+        out = io.StringIO()
+        call_command("fetch_flood_run", source=(self.bucket / "status.json").as_uri(), stdout=out)
+        return out.getvalue()
+
+    A = "ICEYE_AAAAAA_20260904T220228Z_1_X49_SC"
+    B = "ICEYE_BBBBBB_20260905T220228Z_2_X49_SC"
+
+    def test_pictures_are_copied_and_old_ones_removed(self):
+        self.assertIn("1 scenes copied", self.fetch("r1", [self.scene(self.A)]))
+        run = json.loads(self.latest.read_text())
+        run["scenes"][0]["place"] = "Caspian Sea"
+        self.latest.write_text(json.dumps(run))
+
+        self.fetch("r2", [self.scene(self.B), self.scene(self.A)])
+        run = json.loads(self.latest.read_text())
+        self.assertEqual([s["place"] for s in run["scenes"]], ["", "Caspian Sea"])  # kept
+
+        self.fetch("r3", [self.scene(self.B)])
+        self.assertEqual(sorted(p.name for p in self.images.iterdir()),
+                         ["bbbbbb-20260905-radar.webp", "bbbbbb-20260905-water.webp"])
+
+    def test_nothing_changes_without_new_scenes_or_pictures(self):
+        self.fetch("r1", [self.scene(self.A)])
+        before = self.latest.read_text()
+        self.assertIn("no new scenes", self.fetch("r2", [self.scene(self.A)]))
+        self.assertIn("no pictures", self.fetch("r3", [self.scene(self.B, pictures=None)]))
+        self.assertEqual(self.latest.read_text(), before)
+
+    def test_a_bad_file_or_name_changes_nothing(self):
+        self.fetch("r1", [self.scene(self.A)])
+        before = self.latest.read_text()
+        bad = self.scene(self.B)
+        (self.bucket / bad["pictures"]["water"]).write_bytes(b"<html>not an image</html>")
+        with self.assertRaisesMessage(CommandError, "not a WebP"):
+            self.fetch("r2", [bad])
+        with self.assertRaisesMessage(CommandError, "unexpected scene name"):
+            self.fetch("r2", [self.scene(self.A, scene="../../x")])
+        with self.assertRaisesMessage(CommandError, "unexpected run id"):
+            self.fetch("r2; rm", [self.scene(self.B)])
+        self.assertEqual(self.latest.read_text(), before)
+        self.assertEqual(len(list(self.images.iterdir())), 2)
+
+    def test_page_works_without_a_run(self):
+        self.assertNotContains(self.client.get("/projects/"), "Latest run")
+
+
+class FloodLatestTests(TestCase):
+    """What is in the repository now, which a run's pull request replaces."""
+
+    fixtures = ["content"]
+
+    def test_section_shows_the_run_in_the_repository(self):
+        run = flood.latest()
+        if run is None:
+            self.skipTest("no run in the repository")
+        html = self.client.get("/projects/").content.decode()
+        self.assertIn("Latest run", html)
+        for scene in run["scenes"]:
+            for kind in ("radar", "water"):
+                self.assertIsNotNone(finders.find(scene[kind]), scene[kind])
+                self.assertIn(f"/static/{scene[kind]}?v=", html)
+
+    def test_pull_request_text(self):
+        if flood.latest() is None:
+            self.skipTest("no run in the repository")
+        out = io.StringIO()
+        call_command("describe_flood_run", "o/r", "flood-run/x", stdout=out)
+        self.assertIn("https://raw.githubusercontent.com/o/r/flood-run/x/pages/static/pages/img/flood/latest/",
+                      out.getvalue())
+        self.assertIn("https://github.com/o/r/edit/flood-run/x/pages/data/flood_latest.json", out.getvalue())

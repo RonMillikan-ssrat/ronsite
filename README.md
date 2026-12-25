@@ -63,8 +63,22 @@ switches to two columns with the center column on top. Below 620px it's one colu
 
 The Projects page has `feature = flood`, which adds `features/flood.html` above the columns.
 The figures are read in the visitor's browser from the flood project's public `status.json`,
-so they update after each mapping run without a deploy. The pictures are fixed files in
+so they update after each mapping run without a deploy. The pictures are files in
 `pages/static/pages/img/flood/`, made from ICEYE open data (CC BY 4.0, so keep the credit line).
+
+**Latest run** shows the newest scenes of the last mapping run. The *Flood run images* workflow
+(`.github/workflows/flood-images.yml`) checks `status.json` every 6 hours, or at once from
+Actions → Flood run images → Run workflow. If there are new scenes, it opens a pull request with
+their pictures. Merging it publishes them; closing it leaves the site as it is.
+
+| Part | What it does |
+|---|---|
+| `manage.py fetch_flood_run` | Copies the pictures to `img/flood/latest/` and writes `pages/data/flood_latest.json` |
+| `pages/data/flood_latest.json` | What the section shows. `place` is the one field to fill in by hand; the date stands in for it |
+| `pages/flood.py` | Writes the captions from the run's scores |
+
+It needs one setting, once: Settings → Actions → General → Workflow permissions → **Allow GitHub
+Actions to create and approve pull requests**.
 
 ### Adding a page with custom logic
 
