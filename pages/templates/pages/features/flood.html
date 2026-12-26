@@ -1,12 +1,4 @@
-{% load assets %}<section class="flood" aria-labelledby="flood-title">
-  <div class="flood-head">
-    <h2 id="flood-title">Mapping water from radar satellites</h2>
-    <p>Radar sees through cloud and darkness, so it can look at the ground during a storm.
-      This pipeline takes public ICEYE radar scenes, checks their calibration, and runs a
-      neural network that marks the water in each one. It runs on AWS, on a machine that
-      shuts itself down when the job ends.</p>
-  </div>
-
+{% load assets %}<section class="flood" aria-label="Maps and live status">
   <figure class="flood-hero">
     {% include "pages/features/_compare.html" with radar_file="pages/img/flood/sundarbans-radar.webp" water_file="pages/img/flood/sundarbans-water.webp" width=2000 height=1163 name="Sundarbans" radar_alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south." water_alt="The same image with the model's water shown in blue, along many of the channels and part of the sea." %}
     <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
@@ -59,5 +51,3 @@
     Rotated to north-up, cropped and contrast-stretched; water overlay added.</p>
 </section>
 <script src="{% asset 'pages/js/flood.js' %}" defer></script>
-
-<h2 class="columns-title">Other projects</h2>

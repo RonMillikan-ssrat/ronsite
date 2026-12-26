@@ -43,8 +43,8 @@ You can also edit `content.json` by hand and run `make reset` to reload it.
 | `ronsite/settings.py` | Settings, plus `SITE_NAME`, `SITE_TAGLINE`, `GITHUB_URL` at the bottom |
 | `pages/models.py` | `Page` (one per URL) and `Block` (a card in a column) |
 | `pages/views.py` | Groups a page's blocks into left/center/right and renders them |
-| `pages/urls.py` | `distill_path` routes: `/`, `/<slug>/`, `/404.html` |
-| `pages/templates/pages/` | `base.html` (header/nav/footer), `page.html` (3 columns), `_block.html` (card) |
+| `pages/urls.py` | `distill_path` routes: `/`, `/<slug>/`, `/<parent>/<slug>/`, `/404.html` |
+| `pages/templates/pages/` | `base.html` (header/nav/footer), `page.html` (3 columns), `_block.html` (card), `_menu.html` (project list) |
 | `pages/templatetags/assets.py` | `{% asset %}`: use it instead of `{% static %}`, so browsers never pair a new page with an old CSS or JS file |
 | `pages/templates/pages/features/` | Full-width sections a page can turn on with its `feature` field, such as `flood.html` |
 | `pages/static/pages/js/flood.js` | Fills the flood section with live status, and drives its image sliders |
@@ -59,9 +59,21 @@ You can also edit `content.json` by hand and run `make reset` to reload it.
 The CSS grid in `.columns` sets the widths (`1fr 1.4fr 1fr`). Below 960px the layout
 switches to two columns with the center column on top. Below 620px it's one column.
 
+### The project menu
+
+The Projects page lists every page whose `parent` is Projects: its image, title and `intro`, in
+`nav_order`. Each row links to that page, at `/projects/<slug>/`.
+
+**To add a project:** Admin → Pages → Add page. Choose Projects as the `parent`, write a short
+`intro`, and add blocks for the details. For the picture, copy a file into
+`pages/static/pages/img/site/` and fill in `image` (e.g. `site/segyscope.webp`) and `image_alt`.
+A project without an image is shown as text only. Then `make save`, commit and push.
+
+The menu crops images to fit the row; the project's page shows the whole image.
+
 ### The flood mapping section
 
-The Projects page has `feature = flood`, which adds `features/flood.html` above the columns.
+The page `/projects/flood-mapping/` has `feature = flood`, which adds `features/flood.html` above the columns.
 The figures are read in the visitor's browser from the flood project's public `status.json`,
 so they update after each mapping run without a deploy. The pictures are files in
 `pages/static/pages/img/flood/`, made from ICEYE open data (CC BY 4.0, so keep the credit line).

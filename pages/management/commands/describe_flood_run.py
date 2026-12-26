@@ -20,7 +20,7 @@ class Command(BaseCommand):
         out = [
             f"Pictures of the newest scenes from run `{run['run_id']}` ({run['date']}, "
             f"model version {run['model_version']}). **Merging this publishes them** on the "
-            "Projects page. Closing it leaves the site as it is.",
+            "flood mapping page. Closing it leaves the site as it is.",
             "",
             "| Radar | Model's water | Caption |",
             "|---|---|---|",

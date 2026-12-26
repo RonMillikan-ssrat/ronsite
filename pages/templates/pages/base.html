@@ -16,7 +16,7 @@
       </a>
       <nav class="nav" aria-label="Main">
         {% for p in nav_pages %}
-          <a href="{{ p.get_absolute_url }}"{% if page and p.pk == page.pk %} aria-current="page"{% endif %}>{{ p.label }}</a>
+          <a href="{{ p.get_absolute_url }}"{% if page and p.pk == page.pk %} aria-current="page"{% elif page and p.pk == page.parent_id %} aria-current="true"{% endif %}>{{ p.label }}</a>
         {% endfor %}
       </nav>
     </div>

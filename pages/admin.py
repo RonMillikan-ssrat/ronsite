@@ -5,11 +5,12 @@ from .models import Block, Page
 from .templatetags.assets import asset
 
 
-def image_preview(block):
-    if not block.image:
+def image_preview(item):
+    """For a Block or a Page."""
+    if not item.image:
         return "—"
     try:
-        url = asset(block.image_static_path)
+        url = asset(item.image_static_path)
     except ValueError:
         return "File not found"
     return format_html('<img src="{}" alt="" style="max-height:120px;max-width:240px">', url)
@@ -28,7 +29,11 @@ class BlockInline(admin.StackedInline):
 
 @admin.register(Page)
 class PageAdmin(admin.ModelAdmin):
-    list_display = ("title", "slug", "nav_order", "show_in_nav")
+    fields = ("title", "slug", "parent", "nav_label", ("nav_order", "show_in_nav"), "intro",
+              "image", "image_alt", "image_caption", "image_credit", image_preview, "feature")
+    readonly_fields = (image_preview,)
+    list_display = ("title", "parent", "slug", "nav_order", "show_in_nav")
+    list_filter = ("parent",)
     list_editable = ("nav_order", "show_in_nav")
     prepopulated_fields = {"slug": ("title",)}
     inlines = [BlockInline]

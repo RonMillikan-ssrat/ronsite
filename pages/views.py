@@ -11,7 +11,10 @@ def _render_page(request, page):
         (Block.CENTER, [b for b in blocks if b.column == Block.CENTER]),
         (Block.RIGHT, [b for b in blocks if b.column == Block.RIGHT]),
     ]
-    return render(request, "pages/page.html", {"page": page, "columns": columns})
+    # Most pages fill all three columns. If one is empty, the others share the width.
+    columns = [(name, column) for name, column in columns if column]
+    children = page.children.select_related("parent")
+    return render(request, "pages/page.html", {"page": page, "columns": columns, "children": children})
 
 
 def home(request):
@@ -22,11 +25,11 @@ def home(request):
     return _render_page(request, page)
 
 
-def page_detail(request, slug):
+def page_detail(request, slug, parent=None):
     if slug == "home":
         raise Http404()  # home lives at "/"
     try:
-        page = Page.objects.get(slug=slug)
+        page = Page.objects.select_related("parent").get(slug=slug, parent__slug=parent)
     except Page.DoesNotExist:
         raise Http404()
     return _render_page(request, page)

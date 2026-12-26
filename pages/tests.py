@@ -13,6 +13,9 @@ from . import flood
 from .models import Block, Page
 
 
+FLOOD = "/projects/flood-mapping/"
+
+
 class PageTests(TestCase):
     fixtures = ["content"]
 
@@ -36,12 +39,13 @@ class PageTests(TestCase):
         Block.objects.create(page=p, column="left", body="**bold**")
         self.assertContains(self.client.get("/t/"), "<strong>bold</strong>")
 
-    def test_flood_feature_is_only_on_projects(self):
-        self.assertContains(self.client.get("/projects/"), 'id="flood-status"')
+    def test_flood_feature_is_only_on_its_page(self):
+        self.assertContains(self.client.get(FLOOD), 'id="flood-status"')
+        self.assertNotContains(self.client.get("/projects/"), 'id="flood-status"')
         self.assertNotContains(self.client.get("/"), 'id="flood-status"')
 
     def test_flood_images_exist_and_are_credited(self):
-        html = self.client.get("/projects/").content.decode()
+        html = self.client.get(FLOOD).content.decode()
         images = set(re.findall(r"/static/(pages/img/flood/[\w-]+\.webp)", html))
         self.assertEqual(len(images), 10)
         for path in images:
@@ -55,6 +59,37 @@ class PageTests(TestCase):
             self.assertTrue(urls)
             for url in urls:
                 self.assertRegex(url, r"\?v=[0-9a-f]{10}$")
+
+
+class ProjectMenuTests(TestCase):
+    fixtures = ["content"]
+
+    def test_projects_lists_every_project_page(self):
+        html = self.client.get("/projects/").content.decode()
+        children = Page.objects.filter(parent__slug="projects")
+        self.assertGreater(len(children), 0)
+        for page in children:
+            self.assertIn(f'href="/projects/{page.slug}/"', html)
+            if page.image:
+                self.assertIn(f"/static/{page.image_static_path}?v=", html)
+
+    def test_content_is_valid(self):
+        """The checks the admin makes, for content.json edited by hand."""
+        for item in [*Page.objects.all(), *Block.objects.all()]:
+            item.clean()
+
+    def test_project_page_is_only_under_its_parent(self):
+        r = self.client.get("/projects/segyscope/")
+        self.assertContains(r, 'class="back-link" href="/projects/"')
+        self.assertContains(r, '<a href="/projects/" aria-current="true">')
+        for url in ("/segyscope/", "/about/segyscope/", "/projects/about/"):
+            self.assertEqual(self.client.get(url).status_code, 404, url)
+
+    def test_pages_go_one_level_deep(self):
+        from django.core.exceptions import ValidationError
+        page = Page(slug="x", title="X", parent=Page.objects.get(slug="segyscope"))
+        with self.assertRaises(ValidationError):
+            page.clean()
 
 
 class BlockImageTests(TestCase):
@@ -186,7 +221,7 @@ class FetchFloodRunTests(TestCase):
         self.assertEqual(len(list(self.images.iterdir())), 2)
 
     def test_page_works_without_a_run(self):
-        self.assertNotContains(self.client.get("/projects/"), "Latest run")
+        self.assertNotContains(self.client.get(FLOOD), "Latest run")
 
 
 class FloodLatestTests(TestCase):
@@ -198,7 +233,7 @@ class FloodLatestTests(TestCase):
         run = flood.latest()
         if run is None:
             self.skipTest("no run in the repository")
-        html = self.client.get("/projects/").content.decode()
+        html = self.client.get(FLOOD).content.decode()
         self.assertIn("Latest run", html)
         for scene in run["scenes"]:
             for kind in ("radar", "water"):
