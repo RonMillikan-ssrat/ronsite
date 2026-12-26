@@ -52,6 +52,19 @@ class PageTests(TestCase):
             self.assertIsNotNone(finders.find(path), path)
         self.assertIn("creativecommons.org/licenses/by/4.0/", html)
 
+    def test_first_model_is_only_on_the_progress_page(self):
+        html = self.client.get(FLOOD).content.decode()
+        self.assertIn(f'href="{FLOOD}progress/"', html)
+        self.assertNotIn("img/flood/first-model/", html)
+        self.assertNotIn("ersion 1", html)
+        r = self.client.get(f"{FLOOD}progress/")
+        self.assertContains(r, f'class="back-link" href="{FLOOD}"')
+        self.assertContains(r, "/static/pages/img/flood/progress.webp?v=")
+        images = set(re.findall(r"/static/(pages/img/flood/first-model/[\w-]+\.webp)", r.content.decode()))
+        self.assertEqual(len(images), 5)
+        for path in images:
+            self.assertIsNotNone(finders.find(path), path)
+
     def test_static_files_have_a_version(self):
         for page in Page.objects.all():
             html = self.client.get(page.get_absolute_url()).content.decode()

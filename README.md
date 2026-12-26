@@ -89,6 +89,11 @@ their pictures. Merging it publishes them; closing it leaves the site as it is.
 | `pages/data/flood_latest.json` | What the section shows. `place` is the one field to fill in by hand; the date stands in for it |
 | `pages/flood.py` | Writes the captions from the run's scores |
 
+The other pictures on the page, and the one on the Projects menu, are fixed examples mapped by the
+current model. `/projects/flood-mapping/progress/` (`flood_progress.html`) compares the models:
+`img/flood/progress.webp`, and the first model's pictures in `img/flood/first-model/`. After a change of
+model, remake the fixed examples and the comparison, and check their captions.
+
 It needs one setting, once: Settings → Actions → General → Workflow permissions → **Allow GitHub
 Actions to create and approve pull requests**.
 

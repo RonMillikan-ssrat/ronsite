@@ -1,10 +1,11 @@
 {% load assets %}<section class="flood" aria-label="Maps and live status">
   <figure class="flood-hero">
-    {% include "pages/features/_compare.html" with radar_file="pages/img/flood/sundarbans-radar.webp" water_file="pages/img/flood/sundarbans-water.webp" width=2000 height=1163 name="Sundarbans" radar_alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south." water_alt="The same image with the model's water shown in blue, along many of the channels and part of the sea." %}
+    {% include "pages/features/_compare.html" with radar_file="pages/img/flood/sundarbans-radar.webp" water_file="pages/img/flood/sundarbans-water.webp" width=2000 height=1163 name="Sundarbans" radar_alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south." water_alt="The same image with the model's water shown in blue, along nearly all the channels and part of the sea." %}
     <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
-      Drag to compare. Version 1 of the model follows many of the channels, but misses most of the open
-      water in the full scene. The likely main cause is the satellite’s steep view, which makes
-      water look bright to radar. Wind can add to that.</figcaption>
+      Drag to compare. The model follows nearly all the tidal channels, but misses the brightest part of
+      the open sea. In the full scene it found 59% of the known permanent water, and marked 1.0% of the
+      land that is normally dry. The likely main cause of the misses is the satellite’s steep view, which
+      makes water look bright to radar. Wind can add to that.</figcaption>
   </figure>
 
   <div class="flood-status" id="flood-status" data-src="https://floodintel-status-423360723965.s3.amazonaws.com/status.json">
@@ -20,34 +21,35 @@
 
   <div class="flood-gallery">
     <figure>
-      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/java-radar.webp" water_file="pages/img/flood/java-water.webp" width=1200 height=900 name="East Java" radar_alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south." water_alt="The same image with the model's water shown in blue, on one part of the sea." lazy=True start=88 %}
-      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. Version 1 of the model finds only part of the Indian Ocean. 28 August 2026.</figcaption>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/java-radar.webp" water_file="pages/img/flood/java-water.webp" width=1200 height=900 name="East Java" radar_alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south." water_alt="The same image with the model's water shown in blue, along the coast and on part of the sea, with a patch in the crater." lazy=True start=88 %}
+      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. In the full scene the model found 84% of the known permanent water and marked 0.3% of the dry land. The blue patch inside the caldera is false: that is its plain of volcanic sand. 28 August 2026.</figcaption>
     </figure>
     <figure>
-      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/malacca-radar.webp" water_file="pages/img/flood/malacca-water.webp" width=1200 height=900 name="Strait of Malacca" radar_alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore." water_alt="The same image. The model marks no water, so nothing is blue." lazy=True %}
-      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, but version 1 of the model marks none of it. Bright dots are ships, and Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/malacca-radar.webp" water_file="pages/img/flood/malacca-water.webp" width=1200 height=900 name="Strait of Malacca" radar_alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore." water_alt="The same image with the model's water shown in blue, over nearly all of the sea except some patches." lazy=True %}
+      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, and the model marks nearly all of it. In the full scene it found 95% of the known permanent water, but also marked 7.5% of the dry land. Bright dots are ships, and Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
     </figure>
     <figure>
-      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/namib-radar.webp" water_file="pages/img/flood/namib-water.webp" width=1200 height=900 name="Namib Sand Sea" radar_alt="Radar image of long parallel dune ridges, cut by a pale dry valley." water_alt="The same image with the model's water shown as small blue patches between the dunes." lazy=True %}
-      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dunes around the dry valley that leads to Sossusvlei. The blue specks, from version 1 of the model, are almost certainly false: they sit in dark hollows and shadows between the dunes. 17 August 2026.</figcaption>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/namib-radar.webp" water_file="pages/img/flood/namib-water.webp" width=1200 height=900 name="Namib Sand Sea" radar_alt="Radar image of long parallel dune ridges, cut by a pale dry valley." water_alt="The same image with the model's water shown as large blue patches across the dunes." lazy=True %}
+      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dunes around the dry valley that leads to Sossusvlei. The blue patches here are almost certainly false: smooth sand can look like water to radar. In the full scene, which reaches the Atlantic, the model found nearly all the known water, but also marked 11% of the dry land. 17 August 2026.</figcaption>
     </figure>
   </div>
 
   <figure class="flood-miss">
-    {% include "pages/features/_compare.html" with radar_file="pages/img/flood/atacama-radar.webp" water_file="pages/img/flood/atacama-water.webp" width=1600 height=1167 name="Atacama" radar_alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle." water_alt="The same image with the model's water shown in blue across dry desert." lazy=True %}
+    {% include "pages/features/_compare.html" with radar_file="pages/img/flood/atacama-radar.webp" water_file="pages/img/flood/atacama-water.webp" width=1600 height=1167 name="Atacama" radar_alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle." water_alt="The same image with the model's water shown in blue patches on dry desert and on the salt flat." lazy=True %}
     <figcaption>
       <h3>Where it still goes wrong</h3>
       <p>This is the Atacama Desert in Chile, one of the driest places on Earth, on
-        18 August 2026. Version 1 of the model marked 21% of the full scene as water, and most of that is dry ground.</p>
-      <p>Smooth desert reflects little radar back to the satellite, and so does calm water.
-        That version also learned only from a different satellite, Sentinel-1, because the open ICEYE
-        scenes have no flood labels.</p>
+        18 August 2026. The model marked 2.3% of the full scene as water, and nearly all of that is dry ground. It also
+        found only 16% of the little permanent water that is there.</p>
+      <p>Smooth desert reflects little radar back to the satellite, and so does calm water. The pipeline
+        now flags desert scenes, because water marked in them can’t be relied on.</p>
+      <p>These scores are for permanent water. There are no flood labels for the open ICEYE scenes, so how
+        well the model finds floods in them has not been measured.</p>
     </figcaption>
   </figure>
 
-  <p class="flood-credit">Radar images: contains ICEYE open data,
-    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, from the
-    <a href="https://registry.opendata.aws/iceye-opendata/">ICEYE SAR Open Dataset</a>.
-    Rotated to north-up, cropped and contrast-stretched; water overlay added.</p>
+  <p class="flood-more"><a href="{% url 'flood_progress' %}">How the model improved &rarr;</a></p>
+
+  {% include "pages/features/_flood_credit.html" %}
 </section>
 <script src="{% asset 'pages/js/flood.js' %}" defer></script>

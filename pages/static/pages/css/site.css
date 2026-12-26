@@ -132,7 +132,7 @@ code { font-family: var(--mono); font-size: .9em; }
 .card-link { display: inline-block; margin-top: .75rem; font-weight: 600; text-decoration: none; }
 
 /* ---------- Flood mapping section ---------- */
-.flood { display: grid; gap: 2rem; padding-bottom: 3rem; }
+.flood { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-bottom: 3rem; }
 .flood figure { margin: 0; }
 .flood img { display: block; width: 100%; height: auto; }
 .flood figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
@@ -177,6 +177,7 @@ code { font-family: var(--mono); font-size: .9em; }
 .flood-status .flood-detail { font-size: .875rem; font-weight: 400; color: #b9c3c8; line-height: 1.45; margin-top: .2rem; }
 
 .flood-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.flood-gallery-2 { grid-template-columns: 1fr 1fr; }
 .flood-gallery img { border-radius: var(--radius); }
 /* Whole scenes, each with its own shape: shown in equal squares. */
 .flood-latest h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
@@ -188,6 +189,14 @@ code { font-family: var(--mono); font-size: .9em; }
 .flood-miss figcaption { margin: 0; font-size: 1rem; }
 .flood-miss h3 { margin: 0 0 .5rem; color: var(--ink); font-size: 1.25rem; }
 .flood-miss p { margin: 0 0 .75rem; }
+.flood-more { margin: 0; font-weight: 600; }
+.flood-progress > a { display: block; overflow-x: auto; background: #fff; border-radius: var(--radius); padding: .75rem; }
+.flood-progress img { min-width: 44rem; }
+.flood-scores { overflow-x: auto; }
+.flood-scores h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.flood-scores p { margin: 0 0 .75rem; }
+.flood-scores table { border-collapse: collapse; font-size: .95rem; }
+.flood-scores th, .flood-scores td { padding: .4rem 1.5rem .4rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: bottom; }
 .flood-credit { margin: 0; color: var(--muted); font-size: .85rem; }
 
 @media (max-width: 960px) {
@@ -196,6 +205,8 @@ code { font-family: var(--mono); font-size: .9em; }
 }
 @media (max-width: 620px) {
   .flood-gallery { grid-template-columns: 1fr; }
+  .flood-scores table { font-size: .85rem; }
+  .flood-scores th, .flood-scores td { padding-right: .6rem; }
 }
 
 /* ---------- Footer ---------- */

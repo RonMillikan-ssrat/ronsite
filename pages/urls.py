@@ -23,6 +23,7 @@ urlpatterns = [
     distill_path("", views.home, name="home", distill_file="index.html"),
     distill_path("<slug:slug>/", views.page_detail, name="page", distill_func=top_pages),
     distill_path("<slug:parent>/<slug:slug>/", views.page_detail, name="child_page", distill_func=child_pages),
+    distill_path("projects/flood-mapping/progress/", views.flood_progress, name="flood_progress"),
     # Rendered so GitHub Pages can serve it for missing URLs.
     distill_path("404.html", views.not_found, name="not_found", distill_file="404.html",
                  distill_status_codes=[404]),

@@ -1,0 +1,75 @@
+{% extends "pages/base.html" %}
+{% load assets %}
+
+{% block title %}How the model improved · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <a class="back-link" href="{{ page.get_absolute_url }}">&larr; {{ page.title }}</a>
+    <h1>How the model improved</h1>
+    <div class="intro"><p>Version 1 learned only from another radar satellite, Sentinel-1. On ICEYE scenes it missed most
+      open water, and took dry desert for water. Retraining it with ICEYE scenes as well fixed most of the misses,
+      but marked more dry land. A second retraining, with more ICEYE scenes, cut much of that, but found less water in some scenes. It is the current model,
+      in use since 26 December 2026.</p></div>
+  </section>
+
+  <section class="flood" aria-label="Model comparison">
+  <figure class="flood-progress">
+    <a href="{% asset 'pages/img/flood/progress.webp' %}"><img src="{% asset 'pages/img/flood/progress.webp' %}" width="2664" height="3606" alt="Five scenes in rows: Sundarbans, East Java, Strait of Malacca, Namib and Atacama. Columns show the radar image, the known water, and the water marked by version 1, the first retraining and the current model. The scores are in the table below."></a>
+    <figcaption>Blue is water, and beige is land. “Found” is the share of the known permanent water that the model marked.
+      “False” is the share of the dry land that it marked. Each scene is turned so that north is roughly up; in the
+      Atacama row it is off by about 40°. Select the picture to see it full size.
+      Known water: made from <a href="https://esa-worldcover.org/">ESA WorldCover</a> 2021 (© ESA WorldCover project, contains
+      modified Copernicus Sentinel data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and
+      <a href="https://global-surface-water.appspot.com/">Global Surface Water</a> (source: EC JRC/Google).</figcaption>
+  </figure>
+
+  <div class="flood-scores">
+    <h2>The scores</h2>
+    <p>Full scenes, scored against public maps of permanent water. None of them was used to train any of these
+      models. The scores say nothing about floods, which have not been measured on ICEYE scenes.</p>
+    <table>
+      <thead>
+        <tr><th scope="col" rowspan="2">Scene</th><th scope="colgroup" colspan="3">Known water found</th><th scope="colgroup" colspan="3">Dry land marked as water</th></tr>
+        <tr><th scope="col">Version 1</th><th scope="col">First retraining</th><th scope="col">Current</th><th scope="col">Version 1</th><th scope="col">First retraining</th><th scope="col">Current</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Sundarbans</th><td>19%</td><td>66%</td><td>59%</td><td>&lt;0.1%</td><td>3.2%</td><td>1.0%</td></tr>
+        <tr><th scope="row">East Java</th><td>3.8%</td><td>79%</td><td>84%</td><td>&lt;0.1%</td><td>0.5%</td><td>0.3%</td></tr>
+        <tr><th scope="row">Strait of Malacca</th><td>0.0%</td><td>99%</td><td>95%</td><td>0.0%</td><td>14%</td><td>7.5%</td></tr>
+        <tr><th scope="row">Namib Sand Sea</th><td>0.0%</td><td>99.9%</td><td>99.8%</td><td>0.3%</td><td>11%</td><td>11%</td></tr>
+        <tr><th scope="row">Atacama Desert</th><td>15%</td><td>54%</td><td>16%</td><td>21%</td><td>8.8%</td><td>2.3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="columns-title">Version 1 up close</h2>
+  <figure class="flood-hero">
+    {% include "pages/features/_compare.html" with radar_file="pages/img/flood/sundarbans-radar.webp" water_file="pages/img/flood/first-model/sundarbans-water.webp" width=2000 height=1163 name="Sundarbans" radar_alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south." water_alt="The same image with the first model's water shown in blue, along many of the channels and part of the sea." %}
+    <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
+      Drag to compare. Version 1 follows many of the channels, but misses most of the open water in the full scene.</figcaption>
+  </figure>
+
+  <div class="flood-gallery flood-gallery-2">
+    <figure>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/java-radar.webp" water_file="pages/img/flood/first-model/java-water.webp" width=1200 height=900 name="East Java" radar_alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south." water_alt="The same image with the first model's water shown in blue, on one part of the sea." lazy=True start=88 %}
+      <figcaption><strong>East Java, Indonesia.</strong> Version 1 finds only part of the Indian Ocean. 28 August 2026.</figcaption>
+    </figure>
+    <figure>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/malacca-radar.webp" water_file="pages/img/flood/first-model/malacca-water.webp" width=1200 height=900 name="Strait of Malacca" radar_alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore." water_alt="The same image. The first model marks no water, so nothing is blue." lazy=True %}
+      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, but version 1 marks none of it. 27 August 2026.</figcaption>
+    </figure>
+    <figure>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/namib-radar.webp" water_file="pages/img/flood/first-model/namib-water.webp" width=1200 height=900 name="Namib Sand Sea" radar_alt="Radar image of long parallel dune ridges, cut by a pale dry valley." water_alt="The same image with the first model's water shown as small blue patches between the dunes." lazy=True %}
+      <figcaption><strong>Namib Sand Sea, Namibia.</strong> The blue specks are almost certainly false: they sit in dark hollows and shadows between the dunes. 17 August 2026.</figcaption>
+    </figure>
+    <figure>
+      {% include "pages/features/_compare.html" with radar_file="pages/img/flood/atacama-radar.webp" water_file="pages/img/flood/first-model/atacama-water.webp" width=1600 height=1167 name="Atacama" radar_alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle." water_alt="The same image with the first model's water shown in blue across dry desert." lazy=True %}
+      <figcaption><strong>Atacama Desert, Chile.</strong> Version 1 marked 21% of the full scene as water, and most of that is dry ground. 18 August 2026.</figcaption>
+    </figure>
+  </div>
+
+  {% include "pages/features/_flood_credit.html" %}
+  </section>
+  <script src="{% asset 'pages/js/flood.js' %}" defer></script>
+{% endblock %}
