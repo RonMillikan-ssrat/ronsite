@@ -70,8 +70,8 @@
     "nav_order": 10,
     "show_in_nav": false,
     "intro": "Radar sees through cloud and darkness, so it can look at the ground during a storm. This pipeline takes public ICEYE radar scenes, checks their calibration, and runs a neural network that marks the water in each one. It runs on AWS, on a machine that shuts itself down when the job ends.",
-    "image": "flood/sundarbans-water.webp",
-    "image_alt": "Radar image of the Sundarbans mangrove islands, with the tidal channels the model marked as water in blue.",
+    "image": "flood/java-coast-water.webp",
+    "image_alt": "Radar image of the north coast of East Java, with the sea and a small round lake that the model marked as water in blue.",
     "image_caption": "",
     "image_credit": "Contains ICEYE open data, CC BY 4.0. Cropped, contrast-stretched, water overlay added.",
     "feature": "flood"

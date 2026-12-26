@@ -1,5 +1,5 @@
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from .models import Block, Page
 
@@ -33,6 +33,12 @@ def page_detail(request, slug, parent=None):
     except Page.DoesNotExist:
         raise Http404()
     return _render_page(request, page)
+
+
+def flood_progress(request):
+    """How the flood project's model improved, linked from the flood page."""
+    page = get_object_or_404(Page.objects.select_related("parent"), slug="flood-mapping")
+    return render(request, "pages/flood_progress.html", {"page": page})
 
 
 def not_found(request, exception=None):
