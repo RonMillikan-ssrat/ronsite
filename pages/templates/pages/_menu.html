@@ -1,0 +1,12 @@
+{% load markdown_extras assets %}{% comment %}
+The pages under this one: image, title and intro, each row a link to its page.
+{% endcomment %}<ul class="menu">
+  {% for child in children %}<li class="menu-item{% if not child.image %} menu-item-text{% endif %}">
+    {% if child.image %}<img src="{% asset child.image_static_path %}" alt="{{ child.image_alt }}"{% if forloop.counter > 2 %} loading="lazy"{% endif %}>{% endif %}
+    <div class="menu-text">
+      <h2><a href="{{ child.get_absolute_url }}">{{ child.title }}</a></h2>
+      {{ child.intro|markdownify }}
+      {% if child.image_credit %}<p class="menu-credit">{{ child.image_credit }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}</ul>

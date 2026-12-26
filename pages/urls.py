@@ -9,14 +9,20 @@ from . import views
 from .models import Page
 
 
-def all_page_slugs():
-    for slug in Page.objects.exclude(slug="home").values_list("slug", flat=True):
+def top_pages():
+    for slug in Page.objects.filter(parent=None).exclude(slug="home").values_list("slug", flat=True):
         yield {"slug": slug}
+
+
+def child_pages():
+    for parent, slug in Page.objects.exclude(parent=None).values_list("parent__slug", "slug"):
+        yield {"parent": parent, "slug": slug}
 
 
 urlpatterns = [
     distill_path("", views.home, name="home", distill_file="index.html"),
-    distill_path("<slug:slug>/", views.page_detail, name="page", distill_func=all_page_slugs),
+    distill_path("<slug:slug>/", views.page_detail, name="page", distill_func=top_pages),
+    distill_path("<slug:parent>/<slug:slug>/", views.page_detail, name="child_page", distill_func=child_pages),
     # Rendered so GitHub Pages can serve it for missing URLs.
     distill_path("404.html", views.not_found, name="not_found", distill_file="404.html",
                  distill_status_codes=[404]),

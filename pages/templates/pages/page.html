@@ -1,17 +1,25 @@
 {% extends "pages/base.html" %}
-{% load markdown_extras %}
+{% load markdown_extras assets %}
 
 {% block title %}{% if page.is_home %}{{ SITE_NAME }}{% else %}{{ page.title }} · {{ SITE_NAME }}{% endif %}{% endblock %}
 
 {% block content %}
   <section class="page-head">
+    {% if page.parent %}<a class="back-link" href="{{ page.parent.get_absolute_url }}">&larr; All {{ page.parent.label|lower }}</a>{% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.intro %}<div class="intro">{{ page.intro|markdownify }}</div>{% endif %}
   </section>
 
-  {% if page.feature_template %}{% include page.feature_template %}{% endif %}
+  {% if page.feature_template %}{% include page.feature_template %}
+  {% elif page.image %}<figure class="page-image">
+    <img src="{% asset page.image_static_path %}" alt="{{ page.image_alt }}">
+    {% if page.image_caption or page.image_credit %}<figcaption>{{ page.image_caption }} {{ page.image_credit }}</figcaption>{% endif %}
+  </figure>{% endif %}
 
-  <div class="columns">
+  {% if children %}{% include "pages/_menu.html" %}{% endif %}
+
+  {% if columns %}{% if children %}<h2 class="columns-title">More projects</h2>{% endif %}
+  <div class="columns columns-{{ columns|length }}">
     {% for column_name, blocks in columns %}
       <div class="col col-{{ column_name }}">
         {% for block in blocks %}
@@ -19,5 +27,5 @@
         {% endfor %}
       </div>
     {% endfor %}
-  </div>
+  </div>{% endif %}
 {% endblock %}
