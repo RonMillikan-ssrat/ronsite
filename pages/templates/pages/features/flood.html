@@ -2,7 +2,7 @@
   <figure class="flood-hero">
     {% include "pages/features/_compare.html" with radar_file="pages/img/flood/sundarbans-radar.webp" water_file="pages/img/flood/sundarbans-water.webp" width=2000 height=1163 name="Sundarbans" radar_alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south." water_alt="The same image with the model's water shown in blue, along many of the channels and part of the sea." %}
     <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
-      Drag to compare. The model follows many of the channels, but misses most of the open
+      Drag to compare. Version 1 of the model follows many of the channels, but misses most of the open
       water in the full scene. The likely main cause is the satellite’s steep view, which makes
       water look bright to radar. Wind can add to that.</figcaption>
   </figure>
@@ -21,15 +21,15 @@
   <div class="flood-gallery">
     <figure>
       {% include "pages/features/_compare.html" with radar_file="pages/img/flood/java-radar.webp" water_file="pages/img/flood/java-water.webp" width=1200 height=900 name="East Java" radar_alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south." water_alt="The same image with the model's water shown in blue, on one part of the sea." lazy=True start=88 %}
-      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. The model finds only part of the Indian Ocean. 28 August 2026.</figcaption>
+      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. Version 1 of the model finds only part of the Indian Ocean. 28 August 2026.</figcaption>
     </figure>
     <figure>
       {% include "pages/features/_compare.html" with radar_file="pages/img/flood/malacca-radar.webp" water_file="pages/img/flood/malacca-water.webp" width=1200 height=900 name="Strait of Malacca" radar_alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore." water_alt="The same image. The model marks no water, so nothing is blue." lazy=True %}
-      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, but the model marks none of it. Bright dots are ships, and Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
+      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, but version 1 of the model marks none of it. Bright dots are ships, and Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
     </figure>
     <figure>
       {% include "pages/features/_compare.html" with radar_file="pages/img/flood/namib-radar.webp" water_file="pages/img/flood/namib-water.webp" width=1200 height=900 name="Namib Sand Sea" radar_alt="Radar image of long parallel dune ridges, cut by a pale dry valley." water_alt="The same image with the model's water shown as small blue patches between the dunes." lazy=True %}
-      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dunes around the dry valley that leads to Sossusvlei. The blue specks are almost certainly false: they sit in dark hollows and shadows between the dunes. 17 August 2026.</figcaption>
+      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dunes around the dry valley that leads to Sossusvlei. The blue specks, from version 1 of the model, are almost certainly false: they sit in dark hollows and shadows between the dunes. 17 August 2026.</figcaption>
     </figure>
   </div>
 
@@ -38,9 +38,9 @@
     <figcaption>
       <h3>Where it still goes wrong</h3>
       <p>This is the Atacama Desert in Chile, one of the driest places on Earth, on
-        18 August 2026. The model marked 21% of the full scene as water, and most of that is dry ground.</p>
+        18 August 2026. Version 1 of the model marked 21% of the full scene as water, and most of that is dry ground.</p>
       <p>Smooth desert reflects little radar back to the satellite, and so does calm water.
-        The model also learned from a different satellite, Sentinel-1, because the open ICEYE
+        That version also learned only from a different satellite, Sentinel-1, because the open ICEYE
         scenes have no flood labels.</p>
     </figcaption>
   </figure>

@@ -172,9 +172,9 @@ class FetchFloodRunTests(TestCase):
         return {"scene": name, "acquired": "2026-09-04T22:02:28Z", "water_frac_unet": 0.1,
                 "accuracy": {"recall": 0.5, "false_water_rate": 0.0}, "pictures": pictures, **extra}
 
-    def fetch(self, run_id, scenes):
+    def fetch(self, run_id, scenes, model=None):
         (self.bucket / "status.json").write_text(json.dumps({
-            "model": {"version": "1"},
+            "model": model or {"version": "1"},
             "last_run": {"run_id": run_id, "finished": "2026-12-25T23:21:11+00:00"},
             "scenes": scenes,
         }))
@@ -205,6 +205,12 @@ class FetchFloodRunTests(TestCase):
         self.assertIn("no new scenes", self.fetch("r2", [self.scene(self.A)]))
         self.assertIn("no pictures", self.fetch("r3", [self.scene(self.B, pictures=None)]))
         self.assertEqual(self.latest.read_text(), before)
+
+    def test_a_model_without_a_version_is_named(self):
+        self.fetch("r1", [self.scene(self.A)])
+        self.assertIn("1 scenes copied",
+                      self.fetch("r2", [self.scene(self.A)], model={"resolved": "floodintel-resunet-joint2"}))
+        self.assertEqual(json.loads(self.latest.read_text())["model_version"], "floodintel-resunet-joint2")
 
     def test_a_bad_file_or_name_changes_nothing(self):
         self.fetch("r1", [self.scene(self.A)])
