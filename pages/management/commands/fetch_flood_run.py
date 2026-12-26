@@ -82,10 +82,11 @@ class Command(BaseCommand):
         if not RUN_ID.fullmatch(run_id):
             raise CommandError(f"unexpected run id {run_id!r}")
         old = json.loads(flood.LATEST.read_text(encoding="utf-8")) if flood.LATEST.exists() else {}
+        model = status["model"]
         new = {
             "run_id": run_id,
             "finished": status["last_run"]["finished"],
-            "model_version": str(status["model"].get("version", "")),
+            "model_version": str(model.get("version") or model.get("resolved", "")),
             "scenes": [describe(s) for s in chosen],
         }
 
