@@ -1,0 +1,82 @@
+# Looks for a new flood mapping run and opens a pull request with its radar and water pictures.
+# Nothing here publishes: the site changes when the pull request is merged (deploy.yml).
+#
+# One-time setup: Settings -> Actions -> General -> Workflow permissions ->
+# "Allow GitHub Actions to create and approve pull requests".
+# GitHub turns off schedules in public repositories after 60 days without activity; the
+# Actions page then has a button to turn this one on again.
+name: Flood run images
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write        # push the branch flood-run/<run id>
+  pull-requests: write
+
+concurrency:
+  group: flood-images
+
+jobs:
+  pull-request:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Get the newest run's pictures
+        run: python manage.py fetch_flood_run
+
+      - name: Is there something new to propose?
+        id: new
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "The site is up to date."
+            exit 0
+          fi
+          run=$(python -c 'import json; print(json.load(open("pages/data/flood_latest.json"))["run_id"])')
+          # one pull request per run, also if it was closed without merging
+          if [ "$(gh pr list --state all --head "flood-run/$run" --json number --jq length)" != 0 ]; then
+            echo "Run $run already has a pull request."
+            exit 0
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - name: Run tests
+        if: steps.new.outputs.run
+        run: python manage.py test
+
+      - name: Open the pull request
+        if: steps.new.outputs.run
+        env:
+          RUN: ${{ steps.new.outputs.run }}
+        run: |
+          branch="flood-run/$RUN"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add pages/data pages/static/pages/img/flood/latest
+          git commit -m "Flood section: pictures of run $RUN"
+          git push --force origin "$branch"
+          python manage.py describe_flood_run "$GITHUB_REPOSITORY" "$branch" > "$RUNNER_TEMP/body.md"
+          url=$(gh pr create --base main --head "$branch" --title "Flood images of run $RUN" --body-file "$RUNNER_TEMP/body.md")
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+          # an older run's pull request that was never merged is out of date now
+          gh pr list --state open --json number,headRefName \
+            --jq ".[] | select((.headRefName | startswith(\"flood-run/\")) and .headRefName != \"$branch\") | .number" |
+          while read -r n; do
+            gh pr close "$n" --comment "Replaced by $url, which has a newer run." --delete-branch
+          done

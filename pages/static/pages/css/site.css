@@ -146,6 +146,12 @@ code { font-family: var(--mono); font-size: .9em; }
 
 .flood-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 .flood-gallery img { border-radius: var(--radius); }
+/* Whole scenes, each with its own shape: shown in equal squares. */
+.flood-latest h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.flood-latest > p { margin: 0 0 1rem; max-width: 70ch; }
+.flood-latest .compare { aspect-ratio: 1; }
+.flood-latest .compare img { height: 100%; object-fit: contain; border-radius: 0; }
+.flood-latest figcaption a { white-space: nowrap; }
 .flood-miss { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: center; }
 .flood-miss figcaption { margin: 0; font-size: 1rem; }
 .flood-miss h3 { margin: 0 0 .5rem; color: var(--ink); font-size: 1.25rem; }

@@ -1,0 +1,13 @@
+{% load flood %}{% flood_latest as run %}{% if run %}<div class="flood-latest">
+    <h3>Latest run</h3>
+    <p>The newest scenes from the run of {{ run.date }}, mapped by model version {{ run.model_version }}.
+      Each picture is the whole scene, usually more than 100 km across. The captions come from the run’s own
+      scores against public maps of permanent water.</p>
+    <div class="flood-gallery">
+      {% for s in run.scenes %}<figure>
+        {% include "pages/features/_compare.html" with radar_file=s.radar water_file=s.water width=s.width height=s.height name=s.title radar_alt="Radar image of the whole scene, north up." water_alt=s.water_alt lazy=True %}
+        <figcaption><strong>{{ s.title }}.</strong> {{ s.result }}
+          {% if s.place %}{{ s.date }}, {% endif %}<a href="{{ s.map_url }}">{{ s.position }}</a>.</figcaption>
+      </figure>
+      {% endfor %}</div>
+  </div>{% endif %}

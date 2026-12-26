@@ -24,6 +24,8 @@
     <dl data-figures hidden></dl>
   </div>
 
+  {% include "pages/features/_flood_latest.html" %}
+
   <div class="flood-gallery">
     <figure>
       {% include "pages/features/_compare.html" with radar_file="pages/img/flood/java-radar.webp" water_file="pages/img/flood/java-water.webp" width=1200 height=900 name="East Java" radar_alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south." water_alt="The same image with the model's water shown in blue, on one part of the sea." lazy=True start=88 %}
