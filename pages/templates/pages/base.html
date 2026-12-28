@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
   <meta name="description" content="{{ SITE_TAGLINE }}">
+  {% block canonical %}<link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">{% endblock %}
   <link rel="stylesheet" href="{% asset 'pages/css/site.css' %}">
 </head>
 <body>

@@ -162,6 +162,45 @@ CNAME record `17` → `ronmillikan-ssrat.github.io`.
 
 Preview the exported site locally with `make preview`, then open http://127.0.0.1:8001.
 
+## Second domain (mirror)
+
+The site is published twice from one build:
+
+| Domain | Served by | How it gets there |
+|---|---|---|
+| `17.six-mev.com` (main) | this repo's Pages | `deploy` job (`actions/deploy-pages`) |
+| `17p6mev.com` (mirror) | `RonMillikan-ssrat/ronsite-mirror` Pages | build job's "Publish the same site to the mirror repo" step: force-pushes `public/` with a different `CNAME` |
+
+Every page carries `<link rel="canonical" href="https://17.six-mev.com/...">`, so search
+engines treat the mirror as a copy of the main site instead of a competing duplicate.
+
+To change either domain or the mirror repo, edit `MIRROR_REPO` / `MIRROR_DOMAIN` at the top
+of `deploy.yml` (main domain: `SITE_DOMAIN` in `settings.py` plus the `echo ... > public/CNAME`
+line).
+
+**One-time setup**
+
+```bash
+# 1. Empty mirror repo (public — free Pages needs that)
+gh repo create RonMillikan-ssrat/ronsite-mirror --public
+
+# 2. A key that can write to the mirror repo and nothing else
+ssh-keygen -t ed25519 -N "" -C "ronsite mirror deploy" -f /tmp/mirror_key
+gh repo deploy-key add /tmp/mirror_key.pub -R RonMillikan-ssrat/ronsite-mirror --allow-write -t "ronsite deploy"
+gh secret set MIRROR_DEPLOY_KEY -R RonMillikan-ssrat/ronsite < /tmp/mirror_key
+rm /tmp/mirror_key /tmp/mirror_key.pub
+
+# 3. First push to the mirror
+gh workflow run deploy.yml -R RonMillikan-ssrat/ronsite
+
+# 4. Turn on Pages for the mirror: deploy from branch main, root folder, with the domain
+gh api -X POST repos/RonMillikan-ssrat/ronsite-mirror/pages -f "source[branch]=main" -f "source[path]=/"
+gh api -X PUT  repos/RonMillikan-ssrat/ronsite-mirror/pages -f cname=17p6mev.com
+```
+
+DNS for the mirror domain must point at GitHub Pages (apex `A` records 185.199.108–111.153).
+Until the `MIRROR_DEPLOY_KEY` secret exists, the mirror step is skipped.
+
 ## Running it live (optional, later)
 
 To run Django as a live server, so forms and search work, you need hosting that runs Python.

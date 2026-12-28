@@ -267,3 +267,12 @@ class FloodLatestTests(TestCase):
         self.assertIn("https://raw.githubusercontent.com/o/r/flood-run/x/pages/static/pages/img/flood/latest/",
                       out.getvalue())
         self.assertIn("https://github.com/o/r/edit/flood-run/x/pages/data/flood_latest.json", out.getvalue())
+
+
+class CanonicalTests(TestCase):
+    fixtures = ["content"]
+
+    def test_pages_name_main_domain_as_canonical(self):
+        from django.conf import settings
+        r = self.client.get("/about/")
+        self.assertContains(r, f'<link rel="canonical" href="https://{settings.SITE_DOMAIN}/about/">')
