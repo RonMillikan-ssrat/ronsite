@@ -169,7 +169,7 @@ The site is published twice from one build:
 | Domain | Served by | How it gets there |
 |---|---|---|
 | `17.six-mev.com` (main) | this repo's Pages | `deploy` job (`actions/deploy-pages`) |
-| `17p6mev.com` (mirror) | `RonMillikan-ssrat/ronsite-mirror` Pages | build job's "Publish the same site to the mirror repo" step: force-pushes `public/` with a different `CNAME` |
+| `17.6mev.dev` (mirror) | `RonMillikan-ssrat/ronsite-mirror` Pages | build job's "Publish the same site to the mirror repo" step: force-pushes `public/` with a different `CNAME` |
 
 Every page carries `<link rel="canonical" href="https://17.six-mev.com/...">`, so search
 engines treat the mirror as a copy of the main site instead of a competing duplicate.
@@ -195,10 +195,12 @@ gh workflow run deploy.yml -R RonMillikan-ssrat/ronsite
 
 # 4. Turn on Pages for the mirror: deploy from branch main, root folder, with the domain
 gh api -X POST repos/RonMillikan-ssrat/ronsite-mirror/pages -f "source[branch]=main" -f "source[path]=/"
-gh api -X PUT  repos/RonMillikan-ssrat/ronsite-mirror/pages -f cname=17p6mev.com
+gh api -X PUT  repos/RonMillikan-ssrat/ronsite-mirror/pages -f cname=17.6mev.dev
 ```
 
-DNS for the mirror domain must point at GitHub Pages (apex `A` records 185.199.108–111.153).
+DNS: in the `6mev.dev` zone, a `CNAME` record named `17` → `ronmillikan-ssrat.github.io`.
+`.dev` domains are HTTPS-only in every browser, so the mirror won't load until GitHub has
+issued its certificate (Pages settings → Enforce HTTPS available).
 Until the `MIRROR_DEPLOY_KEY` secret exists, the mirror step is skipped.
 
 ## Running it live (optional, later)

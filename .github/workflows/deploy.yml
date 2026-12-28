@@ -21,7 +21,7 @@ concurrency:
 
 env:
   MIRROR_REPO: RonMillikan-ssrat/ronsite-mirror   # second repo, holds only built HTML
-  MIRROR_DOMAIN: 17p6mev.com                      # domain that repo's Pages site serves
+  MIRROR_DOMAIN: 17.6mev.dev                      # domain that repo's Pages site serves
 
 jobs:
   build:
