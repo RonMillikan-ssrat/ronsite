@@ -30,7 +30,7 @@ class BlockInline(admin.StackedInline):
 @admin.register(Page)
 class PageAdmin(admin.ModelAdmin):
     fields = ("title", "slug", "parent", "nav_label", ("nav_order", "show_in_nav"), "intro",
-              "image", "image_alt", "image_caption", "image_credit", image_preview, "feature")
+              "image", "image_alt", "image_caption", "image_credit", "image_fit", image_preview, "tools", "feature")
     readonly_fields = (image_preview,)
     list_display = ("title", "parent", "slug", "nav_order", "show_in_nav")
     list_filter = ("parent",)

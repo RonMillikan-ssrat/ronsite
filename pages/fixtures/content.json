@@ -3,66 +3,109 @@
   "model": "pages.page",
   "pk": 1,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "slug": "home",
     "title": "Ron Millikan",
+    "parent": null,
     "nav_label": "Home",
     "nav_order": 0,
     "show_in_nav": true,
-    "intro": "Geophysicist turned software and ML infrastructure engineer. I build the plumbing that gets scientific models trained, run, and trusted — from seismic data to weather models on H100 clusters."
+    "intro": "Geophysicist turned software and ML infrastructure engineer. I build the plumbing that gets scientific models trained, run, and trusted — from seismic data to weather models on H100 clusters.",
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "cover",
+    "tools": ""
   }
 },
 {
   "model": "pages.page",
   "pk": 2,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "slug": "about",
     "title": "About",
+    "parent": null,
     "nav_label": "",
     "nav_order": 10,
     "show_in_nav": true,
-    "intro": "A short version of a long career across geophysics, software, and high-performance computing."
+    "intro": "A short version of a long career across geophysics, software, and high-performance computing.",
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "cover",
+    "tools": ""
   }
 },
 {
   "model": "pages.page",
   "pk": 3,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "slug": "projects",
     "title": "Projects",
+    "parent": null,
     "nav_label": "",
     "nav_order": 20,
     "show_in_nav": true,
-    "intro": "Pick a project to read more. Most of the code is on [GitHub](https://github.com/RonMillikan-ssrat)."
+    "intro": "Pick a project to read more. Most of the code is on [GitHub](https://github.com/RonMillikan-ssrat).",
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "cover",
+    "tools": ""
   }
 },
 {
   "model": "pages.page",
   "pk": 4,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "slug": "experience",
     "title": "Experience",
+    "parent": null,
     "nav_label": "",
     "nav_order": 30,
     "show_in_nav": true,
-    "intro": "Selected roles."
+    "intro": "Selected roles.",
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "cover",
+    "tools": ""
   }
 },
 {
   "model": "pages.page",
   "pk": 5,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "slug": "contact",
     "title": "Contact",
+    "parent": null,
     "nav_label": "",
     "nav_order": 40,
     "show_in_nav": true,
-    "intro": "The best ways to reach me."
+    "intro": "The best ways to reach me.",
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "cover",
+    "tools": ""
   }
 },
 {
   "model": "pages.page",
   "pk": 6,
   "fields": {
+    "image": "flood/java-coast-water.webp",
+    "image_alt": "Radar image of the north coast of East Java, with the sea and a small round lake that the model marked as water in blue.",
+    "image_caption": "",
     "slug": "flood-mapping",
     "title": "Mapping water from radar satellites",
     "parent": 3,
@@ -70,17 +113,19 @@
     "nav_order": 10,
     "show_in_nav": false,
     "intro": "Radar sees through cloud and darkness, so it can look at the ground during a storm. This pipeline takes public ICEYE radar scenes, checks their calibration, and runs a neural network that marks the water in each one. It runs on AWS, on a machine that shuts itself down when the job ends.",
-    "image": "flood/java-coast-water.webp",
-    "image_alt": "Radar image of the north coast of East Java, with the sea and a small round lake that the model marked as water in blue.",
-    "image_caption": "",
+    "feature": "flood",
     "image_credit": "Contains ICEYE open data, CC BY 4.0. Cropped, contrast-stretched, water overlay added.",
-    "feature": "flood"
+    "image_fit": "cover",
+    "tools": "Docker, Kubernetes, Jupyter Notebooks, AWS, Airflow"
   }
 },
 {
   "model": "pages.page",
   "pk": 7,
   "fields": {
+    "image": "site/satellite-tracker.webp",
+    "image_alt": "A laptop running the satellite tracker: a round sky map beside a table of satellites, with a radio app and a USB radio receiver.",
+    "image_caption": "Tracking COSMOS 2532, with Gqrx tuned to its 387 MHz downlink through a Nooelec RTL-SDR receiver.",
     "slug": "satellite-tracker",
     "title": "Satellite tracker with radio tuning",
     "parent": 3,
@@ -88,16 +133,19 @@
     "nav_order": 20,
     "show_in_nav": false,
     "intro": "A desktop app in C++ and Qt that shows which satellites are above you right now, with their radio frequencies. Pick one, and it tunes a software-defined radio to the satellite and corrects for Doppler shift as it passes.",
-    "image": "site/satellite-tracker.webp",
-    "image_alt": "A laptop running the satellite tracker: a round sky map beside a table of satellites, with a radio app and a USB radio receiver.",
-    "image_caption": "Tracking COSMOS 2532, with Gqrx tuned to its 387 MHz downlink through a Nooelec RTL-SDR receiver.",
-    "image_credit": ""
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "cover",
+    "tools": "C++17, Qt 6, CMake, SGP4, Hamlib (rigctld), Gqrx and SDR++, CelesTrak orbit data, Python (MCP server)"
   }
 },
 {
   "model": "pages.page",
   "pk": 8,
   "fields": {
+    "image": "site/quake-detector.webp",
+    "image_alt": "Waveforms from ten seismic stations sorted by distance, with blue and red lines marking the P and S wave arrivals.",
+    "image_caption": "An earthquake that was not in the catalog, on 11 October 2026. Solid lines are the arrivals the model picked, and dotted lines are the predicted ones.",
     "slug": "quake-detector",
     "title": "Earthquake detection in West Texas",
     "parent": 3,
@@ -105,16 +153,19 @@
     "nav_order": 30,
     "show_in_nav": false,
     "intro": "Machine learning that finds earthquakes in live seismic data from the Permian Basin. In one hour of recordings it found all 6 cataloged earthquakes and 19 more detections that were not in the catalog.",
-    "image": "site/quake-detector.webp",
-    "image_alt": "Waveforms from ten seismic stations sorted by distance, with blue and red lines marking the P and S wave arrivals.",
-    "image_caption": "An earthquake that was not in the catalog, on 11 October 2026. Solid lines are the arrivals the model picked, and dotted lines are the predicted ones.",
-    "image_credit": "Seismic data: TexNet."
+    "feature": "",
+    "image_credit": "Seismic data: TexNet.",
+    "image_fit": "cover",
+    "tools": "Python, SeisBench, PhaseNet, ObsPy, PyOcto, Redis, PostgreSQL, Prometheus, Grafana, Docker, Kubernetes"
   }
 },
 {
   "model": "pages.page",
   "pk": 9,
   "fields": {
+    "image": "site/segyscope.webp",
+    "image_alt": "Two views of a synthetic seismic cube: a vertical section of layered reflectors, and a time slice cut by a fault.",
+    "image_caption": "A synthetic cube made by segyscope itself: folded reflectors cut by a fault.",
     "slug": "segyscope",
     "title": "segyscope: seismic files in Rust",
     "parent": 3,
@@ -122,16 +173,19 @@
     "nav_order": 40,
     "show_in_nav": false,
     "intro": "A fast reader for SEG-Y, the standard file format for seismic data. It comes as a command-line tool and as a Python package that returns NumPy arrays.",
-    "image": "site/segyscope.webp",
-    "image_alt": "Two views of a synthetic seismic cube: a vertical section of layered reflectors, and a time slice cut by a fault.",
-    "image_caption": "A synthetic cube made by segyscope itself: folded reflectors cut by a fault.",
-    "image_credit": ""
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "cover",
+    "tools": "Rust (memmap2, rayon, clap), PyO3 and maturin, Python, NumPy"
   }
 },
 {
   "model": "pages.page",
   "pk": 10,
   "fields": {
+    "image": "site/seismic-fault-labeling.webp",
+    "image_alt": "A seismic section of layered rock with one steep fault traced in red.",
+    "image_caption": "Inline 250 of the F3 survey, with the picked fault in red.",
     "slug": "seismic-fault-labeling",
     "title": "Labeling faults in seismic data",
     "parent": 3,
@@ -139,16 +193,39 @@
     "nav_order": 50,
     "show_in_nav": false,
     "intro": "Interpreters mark faults as lines on every tenth section or so, and leave the rest of the volume unlabeled. This project turns those sparse lines into training masks for a neural network, and keeps track of what was not labeled.",
-    "image": "site/seismic-fault-labeling.webp",
-    "image_alt": "A seismic section of layered rock with one steep fault traced in red.",
-    "image_caption": "Inline 250 of the F3 survey, with the picked fault in red.",
-    "image_credit": "Seismic data: F3 Demo 2023, dGB Earth Sciences."
+    "feature": "",
+    "image_credit": "Seismic data: F3 Demo 2023, dGB Earth Sciences.",
+    "image_fit": "cover",
+    "tools": "Python, OpendTect, segyio, labelme, NumPy, SciPy, Keras and TensorFlow (FaultSeg3D), matplotlib"
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 11,
+  "fields": {
+    "image": "site/fin-doc-ai-progression.webp",
+    "image_alt": "Bar chart of how often the page holding the answer is in the top 5 results, rising from 0.127 for plain keyword search to 0.487 for meaning-based search with company and year filters.",
+    "image_caption": "How often the page with the answer is in the top 5 results, as each change is added. 150 FinanceBench questions.",
+    "slug": "fin-doc-ai",
+    "title": "fin-doc-ai: answering questions from financial filings",
+    "parent": 3,
+    "nav_label": "",
+    "nav_order": 25,
+    "show_in_nav": false,
+    "intro": "An AI platform for documents: it reads company annual reports, finds the pages that answer a question, and has a large language model answer with page citations. Every step is checked against a set of 150 questions with known answers, and every run leaves an audit record.",
+    "feature": "",
+    "image_credit": "",
+    "image_fit": "contain",
+    "tools": "Python, SEC EDGAR, pypdf, NumPy and SciPy (BM25), bge-m3 (sentence-transformers, PyTorch), Claude API, matplotlib, pytest, GitHub Actions"
   }
 },
 {
   "model": "pages.block",
   "pk": 1,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 1,
     "column": "left",
     "order": 10,
@@ -162,6 +239,9 @@
   "model": "pages.block",
   "pk": 2,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 1,
     "column": "center",
     "order": 10,
@@ -175,6 +255,9 @@
   "model": "pages.block",
   "pk": 3,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 1,
     "column": "center",
     "order": 20,
@@ -188,6 +271,9 @@
   "model": "pages.block",
   "pk": 4,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 1,
     "column": "right",
     "order": 10,
@@ -201,6 +287,9 @@
   "model": "pages.block",
   "pk": 5,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 1,
     "column": "right",
     "order": 20,
@@ -214,6 +303,9 @@
   "model": "pages.block",
   "pk": 6,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 2,
     "column": "left",
     "order": 10,
@@ -227,6 +319,9 @@
   "model": "pages.block",
   "pk": 7,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 2,
     "column": "center",
     "order": 10,
@@ -240,6 +335,9 @@
   "model": "pages.block",
   "pk": 8,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 2,
     "column": "center",
     "order": 20,
@@ -253,6 +351,9 @@
   "model": "pages.block",
   "pk": 9,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 2,
     "column": "right",
     "order": 10,
@@ -266,6 +367,9 @@
   "model": "pages.block",
   "pk": 10,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 3,
     "column": "left",
     "order": 10,
@@ -279,6 +383,9 @@
   "model": "pages.block",
   "pk": 12,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 3,
     "column": "center",
     "order": 10,
@@ -292,6 +399,9 @@
   "model": "pages.block",
   "pk": 13,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 3,
     "column": "center",
     "order": 20,
@@ -305,6 +415,9 @@
   "model": "pages.block",
   "pk": 14,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 3,
     "column": "center",
     "order": 30,
@@ -318,6 +431,9 @@
   "model": "pages.block",
   "pk": 15,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 3,
     "column": "right",
     "order": 10,
@@ -331,6 +447,9 @@
   "model": "pages.block",
   "pk": 16,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 3,
     "column": "right",
     "order": 20,
@@ -344,6 +463,9 @@
   "model": "pages.block",
   "pk": 17,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 4,
     "column": "left",
     "order": 10,
@@ -357,6 +479,9 @@
   "model": "pages.block",
   "pk": 18,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 4,
     "column": "center",
     "order": 10,
@@ -370,6 +495,9 @@
   "model": "pages.block",
   "pk": 19,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 4,
     "column": "center",
     "order": 20,
@@ -383,6 +511,9 @@
   "model": "pages.block",
   "pk": 20,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 4,
     "column": "right",
     "order": 10,
@@ -396,6 +527,9 @@
   "model": "pages.block",
   "pk": 21,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 4,
     "column": "right",
     "order": 20,
@@ -409,6 +543,9 @@
   "model": "pages.block",
   "pk": 22,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 5,
     "column": "left",
     "order": 10,
@@ -422,6 +559,9 @@
   "model": "pages.block",
   "pk": 23,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 5,
     "column": "center",
     "order": 10,
@@ -435,6 +575,9 @@
   "model": "pages.block",
   "pk": 24,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 5,
     "column": "right",
     "order": 10,
@@ -448,21 +591,25 @@
   "model": "pages.block",
   "pk": 25,
   "fields": {
+    "image": "site/satellite-tracker-sky-map.webp",
+    "image_alt": "A round sky map with four satellites, their paths and their speeds.",
+    "image_caption": "",
     "page": 7,
     "column": "left",
     "order": 10,
     "heading": "Sky map",
     "body": "Satellites above the horizon, updated every 2 seconds. Blue is approaching and red is departing. A faint map of coastlines and borders can sit under the sky.",
     "link_url": "",
-    "link_text": "",
-    "image": "site/satellite-tracker-sky-map.webp",
-    "image_alt": "A round sky map with four satellites, their paths and their speeds."
+    "link_text": ""
   }
 },
 {
   "model": "pages.block",
   "pk": 26,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 7,
     "column": "center",
     "order": 10,
@@ -476,6 +623,9 @@
   "model": "pages.block",
   "pk": 27,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 7,
     "column": "center",
     "order": 20,
@@ -489,6 +639,9 @@
   "model": "pages.block",
   "pk": 28,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 7,
     "column": "right",
     "order": 10,
@@ -502,6 +655,9 @@
   "model": "pages.block",
   "pk": 29,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 7,
     "column": "right",
     "order": 20,
@@ -515,6 +671,9 @@
   "model": "pages.block",
   "pk": 30,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 8,
     "column": "left",
     "order": 10,
@@ -528,6 +687,9 @@
   "model": "pages.block",
   "pk": 31,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 8,
     "column": "center",
     "order": 10,
@@ -541,6 +703,9 @@
   "model": "pages.block",
   "pk": 32,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 8,
     "column": "right",
     "order": 10,
@@ -554,6 +719,9 @@
   "model": "pages.block",
   "pk": 33,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 8,
     "column": "right",
     "order": 20,
@@ -567,6 +735,9 @@
   "model": "pages.block",
   "pk": 34,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 9,
     "column": "left",
     "order": 10,
@@ -580,6 +751,9 @@
   "model": "pages.block",
   "pk": 35,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 9,
     "column": "center",
     "order": 10,
@@ -593,6 +767,9 @@
   "model": "pages.block",
   "pk": 36,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 9,
     "column": "right",
     "order": 10,
@@ -606,6 +783,9 @@
   "model": "pages.block",
   "pk": 37,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 9,
     "column": "right",
     "order": 20,
@@ -619,6 +799,9 @@
   "model": "pages.block",
   "pk": 38,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 10,
     "column": "left",
     "order": 10,
@@ -632,6 +815,9 @@
   "model": "pages.block",
   "pk": 39,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 10,
     "column": "center",
     "order": 10,
@@ -645,6 +831,9 @@
   "model": "pages.block",
   "pk": 40,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 10,
     "column": "right",
     "order": 10,
@@ -658,12 +847,95 @@
   "model": "pages.block",
   "pk": 41,
   "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
     "page": 10,
     "column": "right",
     "order": 20,
     "heading": "Code",
     "body": "The code and its documentation are on GitHub.",
     "link_url": "https://github.com/RonMillikan-ssrat/seismic-fault-labeling",
+    "link_text": "Repository"
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 42,
+  "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
+    "page": 11,
+    "column": "left",
+    "order": 10,
+    "heading": "How it works",
+    "body": "1. Download annual reports from SEC EDGAR, plus the FinanceBench reports as PDFs\n2. Pull out the text page by page and split it into chunks\n3. Index the chunks two ways: keyword search (BM25) and meaning-based search (bge-m3 embeddings)\n4. Read the company and fiscal year from the question and filter on them\n5. Send the top pages to Claude, which answers and cites the pages it used, or says the pages aren't enough",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 43,
+  "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
+    "page": 11,
+    "column": "center",
+    "order": 10,
+    "heading": "Results",
+    "body": "Measured on 150 FinanceBench questions about public companies' filings.\n\n| | Result |\n|---|---|\n| Answer page in top 5, keyword search | 0.127 |\n| Same, meaning-based search with filters | 0.487 |\n| Answer page in top 20 | 0.780 |\n| Correct when it answered | 82 of 94 (87%) |\n| Correct when the answer page was retrieved | 63 of 66 |\n| Cited the page holding the answer, when it had it | 72 of 73 |\n\nWhen it couldn't find the page, it mostly declined instead of guessing.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 44,
+  "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
+    "page": 11,
+    "column": "right",
+    "order": 10,
+    "heading": "Checking the checker",
+    "body": "Answers are graded by a second model. I graded a sample of 15 by hand: both grader models agreed with me on all 15, and with each other on 148 of 150. Changes are kept only when a paired sign test says they help; adding keyword search to meaning-based search did not, so it was left out.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 45,
+  "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
+    "page": 11,
+    "column": "right",
+    "order": 15,
+    "heading": "Audit trail",
+    "body": "Each stage records checksums of its inputs and outputs, the git commit and the settings, in logs where every record holds the hash of the one before. Any edit to the history breaks the chain, and one command checks it.",
+    "link_url": "",
+    "link_text": ""
+  }
+},
+{
+  "model": "pages.block",
+  "pk": 46,
+  "fields": {
+    "image": "",
+    "image_alt": "",
+    "image_caption": "",
+    "page": 11,
+    "column": "right",
+    "order": 20,
+    "heading": "Code",
+    "body": "The code and its documentation are on GitHub.",
+    "link_url": "https://github.com/RonMillikan-ssrat/fin-doc-ai",
     "link_text": "Repository"
   }
 }

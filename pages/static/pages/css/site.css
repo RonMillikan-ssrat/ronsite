@@ -73,6 +73,9 @@ code { font-family: var(--mono); font-size: .9em; }
 .menu-text h2 a { text-decoration: none; }
 .menu-text h2 a::after { content: ""; position: absolute; inset: 0; }   /* stretches the link over the row */
 .menu-text p { margin: 0; max-width: 65ch; }
+.menu-text .menu-tools { margin-top: 1rem; font-size: .92rem; color: var(--muted); }
+.menu-text .menu-tools strong { color: inherit; font-weight: 600; }
+.menu-item img.menu-img-contain { object-fit: contain; background: #fff; padding: .75rem; box-sizing: border-box; }
 .menu-text .menu-credit { margin-top: .75rem; color: var(--muted); font-size: .85rem; }
 .menu-item:hover { border-color: var(--accent); }
 .menu-item:hover h2 a { color: var(--accent-2); text-decoration: underline; }
@@ -81,6 +84,7 @@ code { font-family: var(--mono); font-size: .9em; }
 @media (max-width: 620px) {
   .menu-item { grid-template-columns: 1fr; align-content: start; }
   .menu-item img { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+  .menu-item img.menu-img-contain { aspect-ratio: auto; }
   .menu-text { padding: 1.25rem 1.35rem; }
 }
 

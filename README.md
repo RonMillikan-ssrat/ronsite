@@ -61,15 +61,16 @@ switches to two columns with the center column on top. Below 620px it's one colu
 
 ### The project menu
 
-The Projects page lists every page whose `parent` is Projects: its image, title and `intro`, in
-`nav_order`. Each row links to that page, at `/projects/<slug>/`.
+The Projects page lists every page whose `parent` is Projects: its image, title, `intro` and a
+"Tools:" line from `tools` (left out when `tools` is empty), in `nav_order`. Each row links to that page, at `/projects/<slug>/`.
 
 **To add a project:** Admin → Pages → Add page. Choose Projects as the `parent`, write a short
 `intro`, and add blocks for the details. For the picture, copy a file into
 `pages/static/pages/img/site/` and fill in `image` (e.g. `site/segyscope.webp`) and `image_alt`.
 A project without an image is shown as text only. Then `make save`, commit and push.
 
-The menu crops images to fit the row; the project's page shows the whole image.
+The menu crops images to fit the row; the project's page shows the whole image. For a chart or
+diagram, set `image_fit` to "Show whole image" so the menu shows it uncropped.
 
 ### The flood mapping section
 

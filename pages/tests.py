@@ -86,6 +86,25 @@ class ProjectMenuTests(TestCase):
             if page.image:
                 self.assertIn(f"/static/{page.image_static_path}?v=", html)
 
+    def test_fin_doc_ai_is_third(self):
+        slugs = list(Page.objects.filter(parent__slug="projects").values_list("slug", flat=True))
+        self.assertEqual(slugs[2], "fin-doc-ai")
+        html = self.client.get("/projects/").content.decode()
+        positions = [html.index(f'href="/projects/{s}/"') for s in slugs]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_tools_line_shows_only_when_set(self):
+        html = self.client.get("/projects/").content.decode()
+        with_tools = Page.objects.filter(parent__slug="projects").exclude(tools="")
+        self.assertGreater(len(with_tools), 0)
+        self.assertEqual(html.count('class="menu-tools"'), len(with_tools))
+        for page in with_tools:
+            self.assertIn(f"<strong>Tools:</strong> {page.tools}", html)
+
+    def test_chart_image_is_not_cropped(self):
+        html = self.client.get("/projects/").content.decode()
+        self.assertRegex(html, r'class="menu-img-contain" src="/static/pages/img/site/fin-doc-ai-progression\.webp')
+
     def test_content_is_valid(self):
         """The checks the admin makes, for content.json edited by hand."""
         for item in [*Page.objects.all(), *Block.objects.all()]:

@@ -80,6 +80,12 @@ class Page(ImageFields):
     image_credit = models.CharField(
         max_length=200, blank=True,
         help_text="Optional, for pictures or data made by others. Shown wherever the image is.")
+    image_fit = models.CharField(
+        max_length=7, choices=[("cover", "Crop to fill"), ("contain", "Show whole image")], default="cover",
+        help_text="How the image sits in the parent's list. Use 'Show whole image' for charts and diagrams.")
+    tools = models.CharField(
+        max_length=300, blank=True,
+        help_text='Shown as "Tools: ..." in the parent\'s list, e.g. "Python, PyTorch, Docker".')
 
     class Meta:
         ordering = ["nav_order", "title"]
